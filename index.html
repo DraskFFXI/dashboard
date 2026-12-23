@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empyrean DKP Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700;900&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f6f9;--surface:#fff;--line:#d9e0ea;--fg:#141a22;--muted:#55606e;--accent:#3E6196;--soft:#e6ecf5;--gold:#AD9B69;--brand:#3E6196;--s1:#3a66a8;--s2:#b0892a;--ok:#1d7a4c;--oks:#e2f3ea;--bad:#c0321a;--bads:#fde6e0;--head:"Roboto",Arial,sans-serif;--body:"Source Sans 3",Arial,sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f141b;--surface:#171e28;--line:#2a3443;--fg:#e6ebf1;--muted:#97a3b3;--accent:#81A6D9;--soft:#1d2d44;--gold:#C9B98A;--brand:#22385a;--s1:#5a86c4;--s2:#a88a35;--ok:#5fcf94;--oks:#163327;--bad:#ff8a70;--bads:#3f1c14}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f141b;--surface:#171e28;--line:#2a3443;--fg:#e6ebf1;--muted:#97a3b3;--accent:#81A6D9;--soft:#1d2d44;--gold:#C9B98A;--brand:#22385a;--s1:#5a86c4;--s2:#a88a35;--ok:#5fcf94;--oks:#163327;--bad:#ff8a70;--bads:#3f1c14}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--body)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<style>
+.bar-top{background:var(--brand);color:#fff;border-bottom:3px solid var(--gold);padding:10px 20px}
+.in,.wrap{max-width:1240px;margin:0 auto}
+.in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.co{font:900 15px var(--head);letter-spacing:.04em;text-transform:uppercase}
+.app{font:700 12px var(--head);letter-spacing:.1em;text-transform:uppercase;color:#f0e6c8}
+.in .sp{margin-left:auto;font-size:13px}
+.hb{font:600 13px var(--body);color:#fff;background:transparent;border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:4px 12px;cursor:pointer;min-height:32px}
+.wrap{padding:18px 20px 48px;display:flex;flex-direction:column;gap:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 4px;border-bottom:2px solid var(--line)}
+.tabs a{font:700 12.5px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:11px 14px;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-bottom-color:var(--gold)}
+@media(max-width:720px){.tabs a{padding:9px 10px;font-size:12px}}
+h1{margin:0;font:900 26px var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+h2{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--gold);font:700 12.5px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi,.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0}
+.kpi{border-top:3px solid var(--accent);padding:12px 14px}
+.kpi .k{font:700 10.5px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpi .n{font:900 26px var(--head);font-variant-numeric:tabular-nums}
+.kpi .d,.note{font-size:13px;color:var(--muted)}
+.panel{padding:16px 18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+input,select{font:15px var(--body);padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);min-height:42px;box-sizing:border-box;max-width:100%}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tbl{overflow:auto;max-height:38rem}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{position:sticky;top:0;background:var(--surface);font:700 10.5px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);vertical-align:bottom}
+th button{all:unset;cursor:pointer;display:block;width:100%}
+th button:focus-visible{outline:2px solid var(--gold)}
+.r,th.r button{text-align:right}
+td.r{font-variant-numeric:tabular-nums}
+tbody tr[data-m]{cursor:pointer}
+tbody tr:hover{background:var(--soft)}
+td a{font-weight:600;text-decoration:none}
+td a:hover{text-decoration:underline}
+.cur{font-weight:600;color:var(--accent)}
+.banner{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 18px}
+.banner.err{border-color:var(--bad);background:var(--bads)}
+.banner p{margin:4px 0 0}
+.btn{font:600 13px var(--body);color:var(--accent);background:var(--surface);border:1px solid var(--accent);border-radius:6px;padding:6px 14px;cursor:pointer;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin-bottom:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hrow{display:grid;grid-template-columns:minmax(80px,110px) 1fr 96px;gap:10px;align-items:center;padding:4px 0}
+.hrow a{font-weight:600;font-size:14px;text-decoration:none;overflow:hidden;text-overflow:ellipsis}
+.hrow .bars{display:flex;flex-direction:column;gap:2px}
+.hrow .bars span{height:9px;border-radius:0 4px 4px 0;min-width:0}
+.hrow .v{font:500 12px var(--mono);text-align:right}
+.cols{display:flex;gap:4px;align-items:flex-end;overflow-x:auto;padding-bottom:4px}
+.grp{flex:1;min-width:26px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.grp .pl{height:160px;width:100%;display:flex;gap:2px;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line)}
+.grp .pl span{flex:1;max-width:34px;border-radius:4px 4px 0 0}
+.grp .pl span.miss{height:4px;background:var(--line);border-radius:2px}
+.grp .t{font:500 11px var(--mono);white-space:nowrap}
+.grp .x{font-size:11px;color:var(--muted);white-space:nowrap}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:6px 10px;font-size:13px;white-space:pre-line}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--brand);color:#fff;border:3px solid var(--gold);display:grid;place-items:center;font:900 18px var(--head);flex:none}
+.gear{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 0}
+.gear b{width:64px}
+.chip{padding:3px 11px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line);color:var(--muted)}
+.chip.on{background:var(--oks);border-color:var(--ok);color:var(--ok)}
+.cards{columns:340px;column-gap:16px}
+.cards .panel{break-inside:avoid;margin-bottom:16px}
+.cards td{vertical-align:top}
+.cards td.r{width:40%;font-weight:600}
+.cards .sub{display:block;font-size:13px;color:var(--muted)}
+.cards .note{margin:8px 0 0}
+a.grp{color:inherit;text-decoration:none;border-radius:6px}
+a.grp:hover{background:var(--soft)}
+tbody tr[data-e]{cursor:pointer}
+.cards .panel.span{column-span:all}
+.cards .panel~.panel.span{margin-top:16px}
+.panel.span h2+.subs{margin-top:0}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px;align-items:start;margin-top:18px}
+h3{margin:0 0 4px;font:700 12px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.pager{margin-top:12px}
+.wide{width:100%;flex:1 1 100%}
+.xs{overflow-x:auto}
+.pop{display:flex;flex-direction:column;gap:16px}
+.pop table th,.pop table td{text-align:center}
+.pop table th:first-child,.pop table td:first-child{text-align:left}
+.pop th{position:static;vertical-align:bottom}
+.pop th .loc{display:block;font-size:10.5px;white-space:nowrap}
+.pop th .loc .tp{text-transform:none;letter-spacing:0;font-weight:400;margin-left:1px}
+.pop th b{display:block;font:700 13.5px var(--body);letter-spacing:0;text-transform:none;color:var(--fg)}
+.pop th .sub{display:block;font:400 12px var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+.pop .gh th{background:var(--soft);color:var(--muted);text-align:center}
+.pop .sep{border-left:1px solid var(--line)}
+.pop .w1{min-width:138px}
+.pop .gh th{white-space:nowrap}
+.pop table.grid{min-width:1100px}
+.pop table.grid thead tr:last-child th{min-width:104px}
+.pop table.grid thead tr:last-child th:first-child{min-width:0}
+.pop table.grid thead tr:last-child th.w1{min-width:138px}
+.pop table.grid th .loc{text-transform:none;letter-spacing:0;font-size:11px;font-weight:400;min-height:14px}
+.pop .have{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--oks);border:1px solid var(--ok);color:var(--ok);font-size:13px;font-weight:900}
+.pop .no{color:var(--muted);opacity:.6}
+.pop .un{font-style:italic;color:var(--muted)}
+.pop tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0;background:var(--soft)}
+.pop .cnt{font-variant-numeric:tabular-nums;color:var(--muted)}
+.pop section{margin-top:32px}
+.pop .th{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.pop .th h3{margin:0}
+.pop .xs th:first-child,.pop .xs td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
+.pop .xs thead th:first-child{z-index:2}
+.pop .xs td.note:first-child{position:static;box-shadow:none}
+.pop .xs td.note>span{position:sticky;left:10px;display:inline-block}
+.pop .xs .gh th:first-child,.pop .xs .br th:first-child,.pop .xs tfoot td:first-child,.pop .xs tbody tr:hover td:first-child{background:var(--soft)}
+.pop .sets{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border-radius:999px;font-size:13px;white-space:nowrap}
+.pop .sets svg{flex:none}
+.pop .sets b{display:inline;font:700 15px var(--body);color:inherit;font-variant-numeric:tabular-nums}
+.pop .sets.on{background:var(--oks);border:1px solid var(--ok);color:var(--ok)}
+.pop .br th{background:var(--soft);vertical-align:middle;text-align:center;padding:8px;border-bottom:1px solid var(--line)}
+.pop .br .sets{padding:3px 10px 3px 8px;font:400 12px var(--body);letter-spacing:0;text-transform:none}
+.pop .br .sets b{font-size:14px}
+.pop .br .sets.off{background:var(--surface)}
+.pop .sets.off{background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+.pager .btn{margin:0}
+.pager .btn[disabled]{opacity:.45;cursor:default}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+</style>
+
+<div class="bar-top"><div class="in">
+  <span class="co">Empyrean</span><span class="app">DKP Dashboard</span>
+  <span class="sp" id="stamp">Connecting</span>
+  <button type="button" class="hb" id="refresh">Refresh</button>
+  <button type="button" class="hb" id="theme">Theme: Auto</button>
+</div></div>
+<div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <a href="#standings" data-v="standings">Standings</a>
+    <a href="#trends" data-v="trends">Trends</a>
+    <a href="#events" data-v="events">Events</a>
+    <a href="#spent" data-v="spent">Points spent</a>
+    <a href="#min" data-v="min">Min points</a>
+    <a href="#pop" data-v="pop">Pop items</a>
+    <a href="#popsample" data-v="popsample">Pop Items (Sample)</a>
+  </nav>
+  <div id="banner" class="banner" role="status"><b>Loading the tracker</b><p>Reading the Google Sheet.</p></div>
+  <main id="view" class="col"></main>
+  <footer>Live from the Empyrean DKP Tracker. Current and last month totals are added up from the DKP History tab by calendar month. Available DKP is the sheet's Total DKP column. Min points are read from the Min Point Values document. Pop items are read from the Limbus Chips tab. Pop Items (Sample) shows made-up data.</footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+/*CORE-START*/
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const PARTS=["Head","Body","Hands","Legs","Feet"];
+const norm=s=>String(s??"").replace(/\s+/g," ").trim().toLowerCase();
+const num=v=>{const n=parseFloat(String(v??"").replace(/,/g,""));return isFinite(n)?n:0};
+const r2=n=>Math.round(n*100)/100;
+function parseDate(s){
+  s=String(s??"").trim();let m=s.match(/^([A-Za-z]{3,9})\.?[\s-]*(\d{1,2})(?:,?\s*(\d{4}))?$/);
+  if(m){const i=MONTHS.findIndex(x=>x.toLowerCase()===m[1].slice(0,3).toLowerCase());return i<0?null:{m:i,d:+m[2],y:m[3]?+m[3]:null}}
+  m=s.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/);
+  return m?{m:+m[1]-1,d:+m[2],y:m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):null}:null;
+}
+function build(membersV,historyV,spentV,today){
+  const find=label=>historyV.find(r=>norm(r[0])===label);
+  const names=find("event"),dates=find("date"),max=find("max dkp")||[];
+  if(!names||!dates)throw new Error("The DKP History tab needs rows labeled Event and Date.");
+  const scoreRows=historyV.filter(r=>r[0]&&!["event","date","max dkp"].includes(norm(r[0])));
+  const events=[];
+  for(let i=1;i<dates.length;i++){
+    const d=parseDate(dates[i]);if(!d)continue;
+    const players=scoreRows.filter(r=>num(r[i])>0).map(r=>({name:String(r[0]).trim(),dkp:num(r[i])}));
+    if(players.length)events.push({i,name:names[i]||"Event",m:d.m,d:d.d,y:d.y,max:num(max[i]),count:players.length,players});
+  }
+  /* The sheet has no years: anchor the newest event near today, then walk back. */
+  let next=null;
+  for(let k=events.length-1;k>=0;k--){
+    const e=events[k];
+    if(e.y==null){
+      if(!next){e.y=today.getFullYear();if(new Date(e.y,e.m,e.d)-today>31*864e5)e.y--}
+      else e.y=next.y-(e.m-next.m>6?1:0);
+    }
+    next=e;
+  }
+  const seen={};
+  events.forEach(e=>{
+    e.key=e.y*12+e.m;e.label=MONTHS[e.m]+" "+e.d;
+    const id=`${e.y}-${e.m+1}-${e.d}-${String(e.name).replace(/[^A-Za-z0-9]+/g,"-")}`;
+    seen[id]=(seen[id]||0)+1;e.id=seen[id]>1?id+"-"+seen[id]:id;
+  });
+  const curKey=today.getFullYear()*12+today.getMonth();
+  const head=(membersV[0]||[]).map(norm);
+  const col=n=>{const i=head.indexOf(n);return i};
+  /* The name header has been "Member Name" and is now "Name", so either one works. */
+  const colOf=(...ns)=>{for(const n of ns){const i=col(n);if(i>=0)return i}return -1};
+  const need={name:colOf("name","member name","member"),avail:col("total dkp"),life:col("lifetime dkp")};
+  const label={name:"name",avail:"total dkp",life:"lifetime dkp"};
+  const missing=Object.keys(need).filter(k=>need[k]<0).map(k=>label[k]);
+  if(missing.length)throw new Error("The Members tab is missing these headers: "+missing.join(", ")+".");
+  const join=col("join date");
+  const gearCols=["nash","homam"].map(s=>({set:s[0].toUpperCase()+s.slice(1),cols:PARTS.map(p=>col(s+" "+p.toLowerCase()))}));
+  const members=membersV.slice(1).filter(r=>String(r[need.name]??"").trim()).map(r=>{
+    const name=String(r[need.name]).trim();
+    const h=scoreRows.find(x=>norm(x[0])===norm(name))||[];
+    const scores=events.map(e=>num(h[e.i]));
+    const byMonth={};events.forEach((e,k)=>{byMonth[e.key]=(byMonth[e.key]||0)+scores[k]});
+    return {name,avail:num(r[need.avail]),life:num(r[need.life]),join:join<0?"":(r[join]||""),
+      scores,byMonth,cur:r2(byMonth[curKey]||0),last:r2(byMonth[curKey-1]||0),att:scores.filter(v=>v>0).length,
+      gear:gearCols.map(g=>({set:g.set,items:g.cols.map((c,i)=>({part:PARTS[i],on:c>=0&&norm(r[c])==="true"}))}))};
+  });
+  members.forEach((m,i)=>{m.no=i+1});
+  const spent=(spentV||[]).slice(1).filter(r=>r[1]).map(r=>({date:r[0]||"",name:String(r[1]).trim(),cost:r2(-num(r[2])),item:r[3]||""})).reverse();
+  return {events,members,spent,curKey};
+}
+/* Minimum point costs: tables give the items, the short lines above each table give its heading. */
+const INLINE=/^(.{2,}?)(?:\s*[-–—:|]\s*|\t\s*)(\d+(?:\.\d+)?\s*(?:points?|pts?|dkp))\.?$/i;
+const paraText=p=>(p.elements||[]).map(e=>{
+  if(e.textRun)return e.textRun.textStyle&&e.textRun.textStyle.strikethrough?"":e.textRun.content||"";
+  return e.richLink&&e.richLink.richLinkProperties?e.richLink.richLinkProperties.title||"":"";
+}).join("");
+const cellText=c=>(c.content||[]).map(x=>x.paragraph?paraText(x.paragraph):x.table?(x.table.tableRows||[]).map(r=>(r.tableCells||[]).map(cellText).join(" ")).join("\n"):"").join("\n");
+const lines=s=>s.split(/[\n\u000b]+/).map(x=>x.replace(/[^\S\t]+/g," ").trim()).filter(Boolean);
+const isNote=l=>l.length>60||l.split(" ").length>8||/[.!?]$/.test(l);
+const titleParens=s=>s.replace(/\(([^)]*)\)/g,(_,x)=>"("+x.replace(/(^|[\s\/-])([a-z])/g,(m,a,c)=>a+c.toUpperCase())+")");
+const tidy=s=>titleParens(s).replace(/\baf\s*\+\s*1\b/gi,"AF +1");
+const itemName=s=>{s=tidy(s);return /^AF \+1\b/.test(s)?s.replace(/ ([a-z])/g,(m,c)=>" "+c.toUpperCase()):s};
+const vice=s=>/^vice of /i.test(s)?s:"Vice of "+s;
+/* Sea capes are written "Monster - Vice - Item"; Love earrings are written "Vice - Item" and show as Aura. */
+function shapeRow(r,title){
+  let item=itemName(r.name),drop="";
+  const p=r.name.split(/\s+[-–—]\s+/);
+  if(p.length===3&&/^Ix['’]/i.test(p[0])){drop=`${vice(p[1])} (Ix’${p[0].replace(/^Ix['’]\s*/i,"").toUpperCase()})`;item=itemName(p[2])}
+  else if(p.length===2&&/\blove\b/i.test(title)){const aura=/(adulation|voracity)$/i.test(p[0]);drop=aura?p[0].replace(/^(vice|aura) of /i,"").replace(/^/,"Aura of ")+" (Jailer of Love)":vice(p[0]);item=itemName(p[1])}
+  const j=item.match(/^(Fortitude|Temperance|Faith|Justice|Hope|Prudence|Love) Torque$/i);
+  if(j)drop=`Jailer of ${j[1]}`;
+  return {item,sub:[drop,tidy(r.sub)].filter(Boolean).join(" · "),cost:r.cost};
+}
+/* Related sections sit under one card each. Love is listed with the Outside Jailers. */
+const SETS=[["Omega - Homam Set",/omega.*homam/i],["Ultima - Nashira Set",/ultima.*nash/i]];
+const FAMILIES=[["Limbus",SETS],["Sea",[["Capes",/\bcapes\b/i],["Inside Jailers",/inside jailers/i],["Outside Jailers",/outside jailers|\blove\b/i]]]];
+/* Saved copy of the drop lists on horizonffxi.wiki/Category:HENM. Point values still come from the document. */
+const HENM_DROPS=[
+  ["Despotic Decapod",["Overlord's Ring","Sprinter's Belt","Deflecting Band","Duality Loop","Damascene Cloth"]],
+  ["Ruinous Rocs",["Trotter Boots","Rucke's Rung","Vaulter's Ring","Luftpause Mark","Damascus Ingot","Protectra V"]],
+  ["Sacred Scorpions",["Horus's Helm","Dilation Ring","Carapace Bullet","Opuntia Hoop","Venomous Claw"]],
+  ["Mammet-9999",["Balladeer's Harp","Virology Ring","Mammet Fiber","Sharpshooter's Ring","9999's Broken Collar","Lungo-Nango Jadeshell"]],
+  ["Tonberry Sovereign",["Hangeki Ring","Maledictor's Shawl","Obscured Ring","Begrudging Ring","Montiont Silverpiece","One Hundred Byne Bill","Sovereign Coat"]],
+  ["Ultimega",["Spirited Ring","Ultima's Left Arm","Ensorcelled Shard","Bravery Band","Terminal Alloy","Lungo-Nango Jadeshell","Montiont Silverpiece"]]
+];
+/* Saved copy of the Sky drop lists on horizonffxi.wiki, one page per monster. */
+const SKY_DROPS=[
+  ["Byakko",["Seal of Byakko","Zephyr","Behemoth Hide","Damascus Ingot","Divine Log","Oxblood","Malboro Fiber","Byakko's Axe","Byakko's Haidate","Aquarian Abjuration: Head","Dryadic Abjuration: Legs","Earthen Abjuration: Feet","Neptunal Abjuration: Hands"]],
+  ["Genbu",["Seal of Genbu","Arctic Wind","Adaman Ingot","Adamantoise Shell","Beetle Blood","Divine Log","Venomous Claw","Oxblood","Genbu's Shield","Genbu's Kabuto","Dryadic Abjuration: Feet","Aquarian Abjuration: Hands","Martial Abjuration: Hands","Wyrmal Abjuration: Feet"]],
+  ["Seiryu",["Seal of Seiryu","East Wind","Damascene Cloth","Dragon Blood","Dragon Heart","Dragon Meat","Dragon Talon","Malboro Fiber","Seiryu's Kote","Seiryu's Sword","Aquarian Abjuration: Legs","Dryadic Abjuration: Head","Martial Abjuration: Head","Wyrmal Abjuration: Hands"]],
+  ["Suzaku",["Seal of Suzaku","Antarctic Wind","Beetle Blood","Damascene Cloth","Orichalcum Ingot","Shining Cloth","Siren's Hair","Venomous Claw","Suzaku's Scythe","Suzaku's Sune-Ate","Aquarian Abjuration: Legs","Dryadic Abjuration: Hands","Earthen Abjuration: Head","Neptunal Abjuration: Feet"]],
+  ["Kirin",["Damascus Ingot","Dryadic Abjuration: Body","Kirin's Osode","Kirin's Pole","Neptunal Abjuration: Body","Orichalcum Ingot","Scroll of Quake","Scroll of Raise III","Scroll of Shellra V","Shining Cloth","Wyrmal Abjuration: Legs"]]
+];
+/* Wiki-listed sections: document headings that belong to each, and its drop lists. */
+const WIKI_SECTIONS=[["HENMs",/\bhenms?\b/i,HENM_DROPS],["Sky",/\b(sky|byakko|genbu|seiryu|suzaku|kirin)\b/i,SKY_DROPS]];
+/* Item names compare without apostrophes or case, so "Ruckes Rung" matches "Rucke's Rung". */
+const itemKey=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/\s+/g," ").trim();
+const points=c=>{const m=String(c).match(/\d+(\.\d+)?/);return m?+m[0]:-1};
+function parseDoc(payload){
+  const doc=payload&&payload.content&&(payload.content.tabs||payload.content.body)?payload.content:payload;
+  const bodies=[];
+  const walk=t=>{if(t.documentTab&&t.documentTab.body)bodies.push({name:(t.tabProperties||{}).title||"",body:t.documentTab.body});(t.childTabs||[]).forEach(walk)};
+  if(doc&&doc.tabs)doc.tabs.forEach(walk);else if(doc&&doc.body)bodies.push({name:"",body:doc.body});
+  if(!bodies.length)throw new Error("The document came back without any text.");
+  const groups=[];
+  bodies.forEach(({name,body})=>{
+    let pending=[],cur=null;
+    const prefix=bodies.length>1&&name?name+" · ":"";
+    const open=()=>{
+      if(pending.length||!cur){
+        cur={title:prefix+(pending.slice(-2).join(" · ")||"General"),rows:[],notes:pending.slice(0,-2)};
+        groups.push(cur);pending=[];
+      }
+      return cur;
+    };
+    (body.content||[]).forEach(el=>{
+      if(el.paragraph){
+        const head=/^(HEADING|TITLE)/.test((el.paragraph.paragraphStyle||{}).namedStyleType||"");
+        lines(paraText(el.paragraph)).forEach(l=>{
+          const m=l.match(INLINE);
+          if(m)open().rows.push({name:m[1].trim(),sub:"",cost:m[2]});
+          else if(head||!isNote(l))pending.push(l);
+          else open().notes.push(l);
+        });
+      }else if(el.table){
+        const filled=(el.table.tableRows||[]).some(r=>(r.tableCells||[]).some(c=>lines(cellText(c)).length));
+        if(filled&&!pending.length&&cur&&cur.rows.length&&SETS.some(x=>x[1].test(cur.title)))pending=["Limbus"];
+        (el.table.tableRows||[]).forEach((row,n)=>{
+          const cells=(row.tableCells||[]).map(c=>lines(cellText(c)));
+          if(!cells.some(c=>c.length))return;
+          let last=cells.length-1;while(last>0&&!cells[last].length)last--;
+          const cost=last>0?cells[last].join(" "):"";
+          if(n===0&&/^(min(imum)?\.? )?(points?|cost|dkp|value|price)( cost| value| required)?$/i.test(cost))return;
+          const [first="(no name)",...rest]=cells[0];
+          open().rows.push({name:first,sub:rest.concat(cells.slice(1,Math.max(1,last)).flat()).join(" · "),cost});
+        });
+      }
+    });
+    if(pending.length)groups.push({title:prefix+"Other text",rows:[],notes:pending});
+  });
+  return arrange(groups);
+}
+function arrange(groups){
+  const out=[];
+  groups.forEach(g=>{
+    let family="",title=tidy(g.title);
+    for(const [name,subs] of FAMILIES){
+      const hit=subs.find(x=>x[1].test(g.title)),named=new RegExp(`\\b${name}\\b`,"i");
+      if(!hit&&!named.test(g.title))continue;
+      family=name;title=hit?hit[0]:tidy(g.title.replace(new RegExp(`^.*?\\b${name}\\b[\\s·]*`,"i"),""));
+      break;
+    }
+    const rows=g.rows.map(r=>shapeRow(r,g.title)),notes=g.notes.map(tidy);
+    const same=family&&out.find(x=>x.family===family&&x.title===title);
+    if(same){same.rows.push(...rows);same.notes.push(...notes)}else out.push({family,title,rows,notes});
+  });
+  /* One table per monster from the wiki lists. A drop takes its value from the document: its own section first,
+     then anywhere else. Anything else listed under those headings is kept in an "Other" table. */
+  const everything=out.flatMap(g=>g.rows);
+  let all=out.slice();
+  WIKI_SECTIONS.forEach(([family,re,lists])=>{
+    const own=all.filter(g=>!g.family&&re.test(g.title)),mine=own.flatMap(g=>g.rows),notes=own.flatMap(g=>g.notes),used=new Set();
+    all=all.filter(g=>!own.includes(g));
+    lists.forEach(([name,drops])=>all.push({family,title:name,notes:[],rows:drops.map(d=>{
+      const same=x=>itemKey(x.item)===itemKey(d),r=mine.find(same)||everything.find(same);
+      if(r)used.add(r);
+      return r?{...r,item:d}:{item:d,sub:"",cost:"--"};
+    })}));
+    const left=mine.filter(r=>!used.has(r));
+    if(left.length||notes.length)all.push({family,title:left.length?`Other ${family} items`:"",rows:left,notes});
+  });
+  /* Highest points first; equal points and "--" items run A to Z. */
+  all.forEach(g=>g.rows.sort((a,b)=>points(b.cost)-points(a.cost)||a.item.localeCompare(b.item,"en",{sensitivity:"base"})));
+  return all;
+}
+/* Purchases carry a date and an item but no event, so match on the date; if two events share it, the item decides. */
+function eventsFor(events,date,item){
+  const d=parseDate(date);if(!d)return [];
+  const day=events.filter(e=>e.m===d.m&&e.d===d.d&&(d.y==null||e.y===d.y));
+  if(day.length<2)return day;
+  const k=itemKey(item),from=lists=>lists.some(([,drops])=>drops.some(x=>itemKey(x)===k));
+  const kind=from(HENM_DROPS)?/henm|hemn/i:/cape|torque|earring/i.test(k)?/sea|jol/i:/homam|nash|af ?\+ ?1/i.test(k)?/limbus/i:/bahamut/i.test(k)?/bv2/i:/shadow (mantle|ring)/i.test(k)?/dyna/i:from(SKY_DROPS)?/sky|kirin|byakko|genbu|seiryu|suzaku/i:null;
+  const hit=kind?day.filter(e=>kind.test(e.name)):[];
+  return hit.length===1?hit:day;
+}
+/* Limbus Chips tab: rows are found by their labels in column A (Chip:, Teleport:, Use:, Totals:), so added members or chips are picked up. */
+function parseLimbus(rows){
+  const cell=(r,c)=>String(((rows[r]||[])[c])??"").trim();
+  const find=re=>rows.findIndex(r=>r&&re.test(String(r[0]??"").trim()));
+  const chipR=find(/^chip:?$/i);
+  if(chipR<1)throw new Error("The Limbus Chips tab has no Chip: row.");
+  const locR=chipR-1,grpR=chipR-2,tpR=find(/^teleport:?$/i),useR=find(/^use:?$/i),popR=find(/^total pops:?$/i),totR=find(/^totals:?$/i);
+  const first=Math.max(chipR,tpR,useR,popR)+1,end=totR>=first?totR:rows.length;
+  const width=Math.max(0,...rows.map(r=>(r||[]).length));
+  const tidy=t=>t.replace(/^(\S+)/,w=>w[0].toUpperCase()+w.slice(1).toLowerCase());
+  let title="";const cols=[];
+  for(let c=1;c<width;c++){
+    const t=cell(grpR,c);if(t)title=t;
+    const chip=cell(chipR,c);if(!chip)continue;
+    const use=cell(useR,c);
+    cols.push({c,title:tidy(title),chip,loc:cell(locR,c).split(" - ").pop(),central:/^central/i.test(cell(locR,c)),tp:cell(tpR,c),use:/^-*$/.test(use)?"":use});
+  }
+  if(!cols.length)throw new Error("The Limbus Chips tab has no chips.");
+  cols.forEach(col=>{
+    const mine=cols.filter(o=>o.title===col.title);
+    if(col.central){
+      const outer=mine.filter(o=>!o.central),i=mine.filter(o=>o.central).indexOf(col);
+      if(!col.use&&outer[i])col.use=outer[i].chip+" chip";
+    }else if(mine.some(o=>o.central))col.use="";
+  });
+  const sections=[];
+  cols.forEach((col,i)=>{
+    let s=sections.find(x=>x.title===col.title);
+    if(!s){s={title:col.title,runs:[]};sections.push(s)}
+    const last=s.runs[s.runs.length-1];
+    if(last&&cols[last.idx[last.idx.length-1]].c===col.c-1)last.idx.push(i);else s.runs.push({idx:[i]});
+  });
+  sections.forEach(s=>{
+    s.runs.forEach(r=>{r.name=s.runs.length>1?(r.idx.every(i=>cols[i].central)?"Central Temenos":"Outer towers"):""});
+  });
+  const members=[];
+  for(let r=first;r<end;r++){
+    const name=cell(r,0),has=cols.map(col=>/^true$/i.test(cell(r,col.c)));
+    if(!name&&!has.some(Boolean))continue;
+    members.push({name,has});
+  }
+  members.sort((a,b)=>(!a.name-!b.name)||a.name.localeCompare(b.name,undefined,{sensitivity:"base"}));
+  return {cols,sections,members};
+}
+/*CORE-END*/
+
+const ID="1dBlYmbRNJ7sWlsSeARyJDKzfOvD5sNx39Ii4_DGNhK8",SERVER="Google Sheets",TOOL="get_values";
+const DOC="15RbBWfPkVpHoviqGYIoXSsS3SHuislvTSLzTLHH-dhU",DOCS="Google Docs",DOC_TOOL="read_doc";
+const POP_RANGE="'Limbus Chips'!A1:Z200";
+const RANGES={members:"Members!A1:Z500",history:"'DKP History'!A1:ZZ500",spent:"'Points Spent'!A1:D2000"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f2=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const slug=s=>s.replace(/[^A-Za-z0-9]+/g,"-");
+const monthName=k=>MONTHS[((k%12)+12)%12]+" "+Math.floor(k/12);
+const sum=(a,f)=>r2(a.reduce((s,x)=>s+f(x),0));
+const raw={},stored={},problems={};
+let data=null,mins=null,pop=null,popQuery="",popSampleQuery="",minQuery="",trendQuery="",page=0,per=15,cameFrom="",sort={k:"no",dir:1},query="",filter="all",mcp=null,stops=[];
+
+function view(){const h=location.hash.slice(1);return h.startsWith("e-")?{v:"event",id:h.slice(2)}:h.startsWith("m-")?{v:"member",who:h.slice(2)}:{v:["trends","events","spent","min","pop","popsample"].includes(h)?h:"standings"}}
+const kpi=(k,n,d)=>`<div class="kpi"><div class="k">${esc(k)}</div><div class="n">${esc(n)}</div><div class="d">${esc(d)}</div></div>`;
+const link=n=>`<a href="#m-${esc(slug(n))}">${esc(n)}</a>`;
+const legend=(a,b)=>`<div class="legend"><span><i style="background:var(--s1)"></i>${esc(a)}</span><span><i style="background:var(--s2)"></i>${esc(b)}</span></div>`;
+const tipAttr=t=>`tabindex="0" data-tip="${esc(t)}" aria-label="${esc(t)}"`;
+const eventLink=(e,text)=>`<a href="#e-${esc(e.id)}" title="${esc(`Open ${e.name}, ${e.label}`)}">${esc(text)}</a>`;
+/* On a member page each purchase opens its event. */
+function spentTable(list,onMember){
+  if(!list.length)return `<p class="note">No points spent on record.</p>`;
+  return `<div class="tbl"><table><thead><tr><th>Date</th><th>Member</th><th>Item</th><th class="r">DKP</th></tr></thead><tbody>${list.map(s=>{
+    const ev=onMember?eventsFor(data.events,s.date,s.item):[];
+    const date=ev.length===1?eventLink(ev[0],s.date):ev.length?`${esc(s.date)} (${ev.map(e=>eventLink(e,e.name)).join(", ")})`:esc(s.date);
+    return `<tr${ev.length===1?` data-e="${esc(ev[0].id)}"`:""}><td>${date}</td><td>${onMember?esc(s.name):link(s.name)}</td><td>${esc(s.item)}</td><td class="r">${esc(f2(s.cost))}</td></tr>`;
+  }).join("")}</tbody></table></div>`;
+}
+
+const COLS=[["no","#"],["name","Member"],["avail","Available DKP"],["cur","Current Month Total"],["last","Last Month Total"],["life","Lifetime DKP"],["att","Events Attended"]];
+const matches=(name,q)=>name.toLowerCase().includes(q.trim().toLowerCase());
+const valueLink=(m,label,v)=>`<a href="#m-${esc(slug(m.name))}" aria-label="${esc(`${m.name}, ${label} ${v}`)}">${esc(v)}</a>`;
+function standingsKpis(){
+  const M=data.members.filter(m=>matches(m.name,query)),c=data.curKey,q=query.trim();
+  const ev=q?data.events.filter((e,k)=>M.some(m=>m.scores[k]>0)):data.events;
+  const n=key=>ev.filter(e=>e.key===key).length;
+  const who=q?`${M.length} of ${data.members.length} members`:`${M.length} members`;
+  return kpi("Current Month Total",f2(sum(M,m=>m.cur)),`${monthName(c)}, ${n(c)} events`)+kpi("Last Month Total",f2(sum(M,m=>m.last)),`${monthName(c-1)}, ${n(c-1)} events`)+kpi("Available DKP",f2(sum(M,m=>m.avail)),`Ready to spend, ${who}`)+kpi(q?"Events Attended":"Events logged",ev.length,q?"By the members shown":(ev.length?`Latest: ${ev.at(-1).label}`:"None yet"));
+}
+function standingsRows(){
+  /* # is the member's position on the Members tab. It stays with the member however the table is sorted. */
+  const list=data.members.slice().sort((a,b)=>(sort.k==="name"?a.name.localeCompare(b.name):a[sort.k]-b[sort.k])*sort.dir||a.no-b.no);
+  return list.filter(m=>matches(m.name,query)).map(m=>
+    `<tr data-m="${esc(slug(m.name))}"><td class="note">${m.no}</td><td>${link(m.name)}</td><td class="r cur">${valueLink(m,"Available DKP",f2(m.avail))}</td><td class="r cur">${valueLink(m,"Current Month Total",f2(m.cur))}</td><td class="r">${f2(m.last)}</td><td class="r">${f2(m.life)}</td><td class="r">${m.att} of ${data.events.length}</td></tr>`).join("")||`<tr><td colspan="7" class="note">No member matches that search.</td></tr>`;
+}
+function standings(){
+  return `<h1>Standings</h1><div class="kpis" id="skpis">${standingsKpis()}</div>
+  <div class="panel"><div class="row" style="margin-bottom:10px"><input id="q" type="search" placeholder="Search members" aria-label="Search members" value="${esc(query)}"><span class="note">Select a member to see their details.</span></div>
+  <div class="tbl"><table><thead><tr>${COLS.map(([k,l])=>`<th class="${k==="name"||k==="no"?"":"r"}" aria-sort="${sort.k===k?(sort.dir>0?"ascending":"descending"):"none"}"><button type="button" data-sort="${k}">${l}${sort.k===k?(sort.dir>0?" ↑":" ↓"):""}</button></th>`).join("")}</tr></thead><tbody id="rows">${standingsRows()}</tbody></table></div></div>`;
+}
+function trendBody(){
+  const c=data.curKey;
+  const S=data.members.filter(m=>(filter==="all"||(filter==="active"?m.cur>0:m.cur===0))&&matches(m.name,trendQuery)).sort((a,b)=>b.cur-a.cur||b.last-a.last||a.name.localeCompare(b.name));
+  const ev=data.events.map((e,k)=>({e,n:S.filter(m=>m.scores[k]>0).length}));
+  const two=ev.filter(x=>x.e.key>=c-1&&x.e.key<=c),curE=two.filter(x=>x.e.key===c).length,lastE=two.length-curE;
+  const tc=sum(S,m=>m.cur),tl=sum(S,m=>m.last),mx=Math.max(1,...S.map(m=>Math.max(m.cur,m.last))),mn=Math.max(1,...two.map(x=>x.n));
+  const pages=per?Math.max(1,Math.ceil(S.length/per)):1;
+  page=Math.max(0,Math.min(page,pages-1));
+  const from=per?page*per:0,shown=per?S.slice(from,from+per):S;
+  const pager=`<div class="row pager"><span class="note" style="margin-right:auto">${S.length?`Showing ${from+1}–${from+shown.length} of ${S.length} members`:"No members"}</span><label class="note" for="per">Per page</label><select id="per">${[[15,"15"],[25,"25"],[0,"All"]].map(([v,l])=>`<option value="${v}" ${per===v?"selected":""}>${l}</option>`).join("")}</select><button type="button" class="btn" data-page="-1" ${page===0?"disabled":""}>Previous</button><span class="note">Page ${page+1} of ${pages}</span><button type="button" class="btn" data-page="1" ${page>=pages-1?"disabled":""}>Next</button></div>`;
+  return `<div class="kpis">${kpi("Members shown",S.length,`of ${data.members.length}`)}${kpi("Current Month Total",f2(tc),`${curE} events in ${monthName(c)}`)}${kpi("Last Month Total",f2(tl),`${lastE} events in ${monthName(c-1)}`)}${kpi("Per event, current month",curE?f2(tc/curE):"—","Points per event, members shown")}${kpi("Per event, last month",lastE?f2(tl/lastE):"—","Points per event, members shown")}</div>
+  <div class="panel"><h2>Current vs last month</h2>${legend(monthName(c)+" (current)",monthName(c-1)+" (last)")}${shown.map(m=>`<div class="hrow">${link(m.name)}<div class="bars" ${tipAttr(`${m.name}\n${monthName(c)}: ${f2(m.cur)}\n${monthName(c-1)}: ${f2(m.last)}`)}><span style="width:${m.cur/mx*100}%;background:var(--s1)"></span><span style="width:${m.last/mx*100}%;background:var(--s2)"></span></div><span class="v">${m.cur.toFixed(1)} / ${m.last.toFixed(1)}</span></div>`).join("")||`<p class="note">No member matches.</p>`}${pager}</div>
+  <div class="panel"><h2>Attendance per event</h2>${legend(monthName(c)+" (current)",monthName(c-1)+" (last)")}<div class="cols">${two.map(({e,n})=>`<a class="grp" href="#e-${esc(e.id)}" ${tipAttr(`${e.label}: ${e.name}\n${n} members\nSelect to open`)}><span class="t">${n}</span><div class="pl"><span style="height:${n/mn*100}%;background:var(${e.key===c?"--s1":"--s2"})"></span></div><span class="x">${e.d}</span></a>`).join("")||`<p class="note">No events in these two months.</p>`}</div><p class="note">Labels are the day of the month. Select a column to see who attended.</p></div>`;
+}
+function trends(){
+  return `<div class="row"><h1 style="margin-right:auto">Trends</h1><input id="tq" type="search" placeholder="Search members" aria-label="Search members" value="${esc(trendQuery)}"><label class="note" for="filter">Show</label><select id="filter">${[["all","All members"],["active","Scored this month"],["quiet","No points this month"]].map(([v,l])=>`<option value="${v}" ${filter===v?"selected":""}>${l}</option>`).join("")}</select></div><div class="col" id="tbody">${trendBody()}</div>`;
+}
+function eventsView(){
+  return `<h1>Events</h1><div class="panel"><p class="note" style="margin-top:0">Select an event to see who attended.</p><div class="tbl"><table><thead><tr><th>Date</th><th>Event</th><th class="r">Max DKP</th><th class="r">Attendance</th></tr></thead><tbody>${data.events.slice().reverse().map(e=>`<tr data-e="${esc(e.id)}"><td>${esc(e.label)}, ${e.y}</td><td><a href="#e-${esc(e.id)}">${esc(e.name)}</a></td><td class="r">${e.max?f2(e.max):"—"}</td><td class="r">${e.count}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function eventView(id){
+  const e=data.events.find(x=>x.id===id);
+  const who=cameFrom.startsWith("m-")&&data.members.find(m=>slug(m.name)===cameFrom.slice(2));
+  const back=who?`<a href="#m-${esc(slug(who.name))}">← Back to ${esc(who.name)}</a>`:cameFrom==="trends"?`<a href="#trends">← Back to trends</a>`:`<a href="#events">← All events</a>`;
+  if(!e)return `<div class="panel"><p>That event is not on the DKP History tab.</p>${back}</div>`;
+  const known=new Map(data.members.map(m=>[norm(m.name),m.name]));
+  const list=e.players.slice().sort((a,b)=>b.dkp-a.dkp||a.name.localeCompare(b.name));
+  return `<div class="row">${back}</div><div><h1>${esc(e.name)}</h1><div class="note">${esc(e.label)}, ${e.y}</div></div>
+  <div class="kpis">${kpi("Players attended",list.length,`${data.members.length} on the Members tab`)}${kpi("DKP awarded",f2(sum(list,x=>x.dkp)),"All players at this event")}${kpi("Max DKP",e.max?f2(e.max):"—","Per player")}</div>
+  <div class="panel"><h2>Who attended</h2><table><thead><tr><th>Member</th><th class="r">DKP earned</th></tr></thead><tbody>${list.map(x=>{const n=known.get(norm(x.name));return n?`<tr data-m="${esc(slug(n))}"><td>${link(n)}</td><td class="r">${f2(x.dkp)}</td></tr>`:`<tr><td>${esc(x.name)} <span class="note">(not on the Members tab)</span></td><td class="r">${f2(x.dkp)}</td></tr>`}).join("")}</tbody></table></div>`;
+}
+function spentView(){
+  return `<h1>Points spent</h1><div class="panel">${problems.spent?`<p class="note">The Points Spent tab could not be read.</p>`:spentTable(data.spent)}</div>`;
+}
+function member(who){
+  const M=data.members,m=M.find(x=>slug(x.name)===who),c=data.curKey;
+  if(!m)return `<div class="panel"><p>That member is not on the Members tab.</p><a href="#standings">Back to standings</a></div>`;
+  const rank=k=>1+M.filter(x=>x[k]>m[k]).length;
+  const months=[...new Set([...data.events.map(e=>e.key),c])].sort((a,b)=>a-b);
+  const mv=months.map(k=>({k,me:r2(m.byMonth[k]||0),avg:r2(M.reduce((s,x)=>s+(x.byMonth[k]||0),0)/M.length)}));
+  const mm=Math.max(1,...mv.map(x=>Math.max(x.me,x.avg))),me=Math.max(1,...m.scores);
+  const loot=data.spent.filter(s=>norm(s.name)===norm(m.name));
+  return `<div class="row"><a href="#standings" style="margin-right:auto">← Back to standings</a><label class="note" for="who">Member</label><select id="who">${M.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${esc(slug(x.name))}" ${x===m?"selected":""}>${esc(x.name)}</option>`).join("")}</select></div>
+  <div class="row"><div class="avatar" aria-hidden="true">${esc(m.name.slice(0,2).toUpperCase())}</div><div><h1>${esc(m.name)}</h1><div class="note">${m.join?`Joined ${esc(m.join)} · `:""}${m.att} of ${data.events.length} events attended</div></div></div>
+  <div class="kpis">${kpi("Available DKP",f2(m.avail),`Ready to spend, rank ${rank("avail")} of ${M.length}`)}${kpi("Current Month Total",f2(m.cur),`${monthName(c)}, rank ${rank("cur")} of ${M.length}`)}${kpi("Last Month Total",f2(m.last),`${monthName(c-1)}, rank ${rank("last")} of ${M.length}`)}${kpi("Lifetime DKP",f2(m.life),`Rank ${rank("life")} of ${M.length}`)}${kpi("Attendance",data.events.length?Math.round(m.att/data.events.length*100)+"%":"—",`${m.att} of ${data.events.length} events`)}</div>
+  <div class="panel"><h2>DKP by month</h2>${legend(m.name,"Average of all members")}<div class="cols">${mv.map(x=>`<div class="grp" style="min-width:90px" ${tipAttr(`${monthName(x.k)}\n${m.name}: ${f2(x.me)}\nAverage: ${f2(x.avg)}`)}><span class="t">${x.me.toFixed(1)} / ${x.avg.toFixed(1)}</span><div class="pl"><span style="height:${x.me/mm*100}%;background:var(--s1)"></span><span style="height:${x.avg/mm*100}%;background:var(--s2)"></span></div><span class="x">${esc(monthName(x.k))}</span></div>`).join("")}</div></div>
+  <div class="panel"><h2>DKP per event</h2><div class="cols">${data.events.map((e,k)=>{const v=m.scores[k];return `<a class="grp" href="#e-${esc(e.id)}" style="min-width:18px" ${tipAttr(`${e.label}: ${e.name}\n${v>0?f2(v)+" DKP":"Missed"}${e.max?`\nMax ${f2(e.max)}`:""}\nSelect to open`)}><div class="pl">${v>0?`<span style="height:${v/me*100}%;background:var(--s1)"></span>`:`<span class="miss"></span>`}</div><span class="x">${k===0||data.events[k-1].m!==e.m?MONTHS[e.m]:"&nbsp;"}</span></a>`}).join("")}</div><p class="note">Every event, oldest to newest. A short gray mark is a missed event. Select a column to open the event.</p></div>
+  <div class="two"><div class="panel"><h2>Event history</h2><div class="tbl"><table><thead><tr><th>Date</th><th>Event</th><th class="r">DKP</th></tr></thead><tbody>${data.events.map((e,k)=>`<tr data-e="${esc(e.id)}"><td>${esc(e.label)}</td><td>${eventLink(e,e.name)}</td><td class="r">${m.scores[k]>0?f2(m.scores[k]):`<span class="note">Missed</span>`}</td></tr>`).reverse().join("")}</tbody></table></div></div>
+  <div class="col"><div class="panel"><h2>Gear checklist</h2>${m.gear.map(g=>`<div class="gear"><b>${g.set}</b>${g.items.map(i=>`<span class="chip${i.on?" on":""}">${i.on?"✓":"–"} ${i.part}</span>`).join("")}</div>`).join("")}<p class="note">A check mark means the box is ticked in the sheet.</p></div>
+  <div class="panel"><h2>Points spent${loot.length?`: ${f2(sum(loot,s=>s.cost))}`:""}</h2>${problems.spent?`<p class="note">The Points Spent tab could not be read.</p>`:spentTable(loot,true)}</div></div></div>`;
+}
+const WIKI="https://horizonffxi.wiki/Category:HENM";
+function minCards(){
+  const plain=t=>t.toLowerCase().replace(/’/g,"'");
+  const q=plain(minQuery.trim()),has=t=>plain(t).includes(q);
+  const block=g=>{
+    const name=g.family?`${g.family} · ${g.title}`:g.title;
+    const rows=has(name)?g.rows:g.rows.filter(r=>[r.item,r.sub,r.cost].some(has));
+    if(q&&!rows.length&&!has(name)&&!g.notes.some(has))return "";
+    return `${rows.length?`<table><thead><tr><th>Item</th><th class="r">Min points</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.item)}${r.sub?`<span class="sub">${esc(r.sub)}</span>`:""}</td><td class="r">${!r.cost?`<span class="note">Not listed</span>`:r.cost==="--"?`<span class="note">--</span>`:esc(r.cost)}</td></tr>`).join("")}</tbody></table>`:""}${g.notes.map(n=>`<p class="note">${esc(n)}</p>`).join("")}`;
+  };
+  const family=name=>{
+    const L=mins.groups.filter(g=>g.family===name).map(g=>({g,html:block(g)})).filter(x=>x.html);
+    if(!L.length)return "";
+    const own=L.filter(x=>!x.g.title).map(x=>x.html).join(""),subs=L.filter(x=>x.g.title).map(x=>`<section><h3>${esc(x.g.title)}</h3>${x.html}</section>`).join("");
+    const pages=name==="HENMs"?[["HENM page",WIKI]]:name==="Sky"?SKY_DROPS.map(([g])=>[g,"https://horizonffxi.wiki/"+g]):[];
+    const source=pages.length?`<p class="note">Drop lists copied from the HorizonXI wiki (${pages.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(", ")}) on Dec 14, 2026. -- means the document sets no minimum.</p>`:"";
+    return `<div class="panel span"><h2>${name}</h2>${own}${subs?`<div class="subs">${subs}</div>`:""}${source}</div>`;
+  };
+  const rest=mins.groups.filter(g=>!g.family).map(g=>{const h=block(g);return h?`<div class="panel"><h2>${esc(g.title)}</h2>${h}</div>`:""}).join("");
+  return ["Limbus","Sea","HENMs"].map(family).join("")+rest+family("Sky")||`<p class="note">${q?"No item matches that search.":"No items were found in the document."}</p>`;
+}
+function minView(){
+  const open=`<a href="https://docs.google.com/document/d/${DOC}/edit" target="_blank" rel="noopener">Open the document</a>`;
+  const e=problems.doc;
+  let notice="";
+  if(e){
+    const [t,x]=explainDoc(e);
+    notice=`<div class="banner err"><b>${esc(mins?"Refresh failed, showing the earlier copy":t)}</b><p>${esc(x)}</p><button type="button" class="btn" data-doc="${needsAsk(e)?"allow":"retry"}">${needsAsk(e)?"Allow and load":"Try again"}</button></div>`;
+  }
+  const head=`<div class="row"><h1 style="margin-right:auto">Min points</h1>${open}</div>${notice}`;
+  if(!mins)return head+(e?"":`<p class="note">Reading the document from Google Docs.</p>`);
+  const n=mins.groups.reduce((a,g)=>a+g.rows.length,0);
+  return `${head}<div class="row"><input id="mq" type="search" placeholder="Search items or sections" aria-label="Search items or sections" value="${esc(minQuery)}"><span class="note">${n} items. Read from the document at ${esc(new Date(mins.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}))}.</span></div><div class="cards" id="cards">${minCards()}</div>`;
+}
+const SEA=[["Ix'MNK",[["HQ Aern Organ","",3,"Use x3 per pop"]]],
+["Jailer of Fortitude",[["Ghrah M Chips","",12,"x12 per pop"]]],
+["Jailer of Faith",[["HQ Euvhi Organ","",1]]],
+["Jailer of Justice",[["Second Virtue","from Fortitude",1],["Deed of Moderation","from Ix'DRK",1],["HQ Xzomit Organ","",1]]],
+["Jailer of Hope",[["First Virtue","from Temperance",1],["Deed of Placidity","from Ix'MNK",1],["HQ Phuabo Organ","",1]]],
+["Jailer of Prudence",[["Third Virtue","from Faith",1],["Deed of Sensibility","from Ix'DRG",1],["HQ Hpemde Organ","",1]]],
+["Jailer of Love",[["Fourth Virtue","from Justice",1],["Fifth Virtue","from Hope",1],["Sixth Virtue","from Prudence",1]]]];
+const SKY=[["Byakko",[["Diorite","from Aura Statue, pops Ullikummi"],["Gem of the West","from Despot",1],["Autumnstone","from Ullikummi",1]]],
+["Genbu",[["Ro'Maeve Water","from Aura Pot, pops Olla Grande"],["Gem of the North","from Zipacna",1],["Winterstone","from Olla Grande",1]]],
+["Seiryu",[["Gem of the East","from Steam Cleaner",1],["Springstone","from Mother Globe",1]]],
+["Suzaku",[["Curtana","pops Brigandish Blade"],["Gem of the South","from Brigandish Blade",1],["Summerstone","from Faust",1]]],
+["Kirin",[["Seal of Byakko","from Byakko",1],["Seal of Genbu","from Genbu",1],["Seal of Seiryu","from Seiryu",1],["Seal of Suzaku","from Suzaku",1]]]];
+const MISC=[["Ouryu",[["Cloud Evoker","from ENMs"]]],["Bahamut v2",[["Monarch's Orb","from Ouryu"]]]];
+const SEA_NOTE="Not linked to data yet. Each number will be how many of that item a member holds. Jailer of Temperance has no pop item (lottery pop). Each badge counts complete pops.";
+const SKY_NOTE="Not linked to data yet. A check means the member has that item. Each god is popped with a Gem and a Stone. Kirin is popped with one Seal from each god. Each badge counts complete pop sets.";
+const MISC_NOTE="Not linked to data yet. A check means the member has that item.";
+const nq=x=>String(x||"").toLowerCase().replace(/['\u2019]/g,"");
+const popHit=(text,T)=>{const t=nq(text);return T.every(w=>t.includes(w))};
+const POP_TITLES=["limbus","sea","sky","misc fights"];
+const burst=n=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8"/></svg>`;
+/* S is sample data for the Pop Items (Sample) tab: {kind:"count"|"check", rows:[[name,{item:number}]]}. Without it no data is linked, so every count is 0. */
+function gridPanel(title,G,note,T,memberHit,S=null,cnt=(g,i)=>S?S.rows.reduce((a,r)=>a+(r[1][i]||0),0):0){
+  let SEA=G;
+  const own=T.join(" ");
+  if(POP_TITLES.includes(own)&&own!==nq(title))return "";
+  let narrow=false;
+  if(T.length){
+    const f=G.map(g=>[g[0],g[1].filter(c=>popHit(title+" "+g[0]+" "+c[0]+" "+c[1],T))]).filter(g=>g[1].length);
+    if(f.length){SEA=f;narrow=true}else if(!memberHit)return "";
+  }
+  const n=SEA.reduce((a,g)=>a+g[1].length,0);
+  const items=SEA.flatMap(g=>g[1].map(c=>c[0]));
+  /* A group with counted items (c[2] is how many of the item one pop uses) gets a pop sets badge in the row under its name. It always counts the whole group, whatever the search shows. */
+  const badge=name=>{
+    const full=G.find(g=>g[0]===name),need=full?full[1].filter(c=>c[2]):[];
+    if(!need.length)return "";
+    const t=need.map(c=>cnt(name,c[0])),k=Math.min(...need.map((c,i)=>Math.floor(t[i]/c[2])));
+    const tip=need.map((c,i)=>c[0]+" "+t[i]+(c[2]>1?" (per pop "+c[2]+")":"")).join(", ")+". The lowest complete count sets the number of pops.";
+    return `<span class="sets ${k?"on":"off"}" title="${esc(tip)}">${burst(16)}<b>${k}</b> pop set${k===1?"":"s"} ready</span>`;
+  };
+  const withBadge=SEA.some(g=>badge(g[0]));
+  const gh=SEA.map((g,i)=>`<th colspan="${g[1].length}" class="${i?"sep ":""}${g[1].length===1?"w1":""}">${esc(g[0])}</th>`).join("");
+  const br=withBadge?`<tr class="br"><th></th>${SEA.map((g,i)=>`<th colspan="${g[1].length}"${i?' class="sep"':""}>${badge(g[0])}</th>`).join("")}</tr>`:"";
+  const hd=SEA.map((g,i)=>g[1].map((c,k)=>`<th class="${i&&k===0?"sep ":""}${g[1].length===1?"w1":""}"><span class="loc">${esc([c[1],c[3]].filter(Boolean).join(" \u00b7 "))}</span><b>${esc(c[0])}</b></th>`).join("")).join("");
+  const rows=S?S.rows.filter(r=>!T.length?items.some(i=>r[1][i]):narrow?(popHit(r[0],T)||items.some(i=>r[1][i])):popHit(r[0],T)).sort((x,y)=>x[0].localeCompare(y[0],undefined,{sensitivity:"base"})):[];
+  const cell=(v,i,k)=>`<td${i&&k===0?' class="sep"':""}>${S.kind==="check"?(v?'<span class="have" role="img" aria-label="Has item">\u2713</span>':'<span class="no" role="img" aria-label="Not held">\u00b7</span>'):(v?v:'<span class="no">0</span>')}</td>`;
+  const body=S&&rows.length?rows.map(r=>`<tr><td>${esc(r[0])}</td>${SEA.map((g,i)=>g[1].map((c,k)=>cell(r[1][c[0]]||0,i,k)).join("")).join("")}</tr>`).join(""):`<tr><td colspan="${n+1}" class="note"><span>${S?(T.length?"No members match that search.":"No members yet."):"No member data yet."}</span></td></tr>`;
+  const shownNote=S?note.replace(/^Not linked to data yet\. /,"").replace("Each number will be","Each number is"):note;
+  return `<div class="panel"><h2>${esc(title)}</h2><p class="note">${esc(shownNote)}</p><div class="xs"><table class="grid"><thead><tr class="gh"><th></th>${gh}</tr>${br}<tr><th>Member</th>${hd}</tr></thead><tbody>${body}</tbody><tfoot><tr><td>Totals</td>${SEA.map((g,i)=>g[1].map((c,k)=>`<td${i&&k===0?' class="sep"':""}>${cnt(g[0],c[0])}</td>`).join("")).join("")}</tr></tfoot></table></div></div>`;
+}
+function popName(name){
+  if(!name)return `<span class="un">(no name in sheet)</span>`;
+  const k=name.toLowerCase(),M=data?data.members:[];
+  let m=M.find(x=>x.name.toLowerCase()===k);
+  if(!m){
+    const near=M.filter(x=>{const n=x.name.toLowerCase();return (n.length>=4&&k.startsWith(n))||(k.length>=3&&n.startsWith(k))});
+    if(near.length===1)m=near[0];
+  }
+  return m?`<a href="#m-${esc(slug(m.name))}"${m.name===name?"":` title="Member page: ${esc(m.name)}"`}>${esc(name)}</a>`:esc(name);
+}
+function popBody(P=pop,SM=null,query=popQuery){
+  const T=nq(query).split(/\s+/).filter(Boolean);
+  const nameHit=m=>popHit(m.name,T);
+  const memberHit=T.length>0&&P.members.some(nameHit);
+  const gridHit=title=>T.length>0&&(memberHit||(SM&&SM[title]?SM[title].rows.some(r=>popHit(r[0],T)):false));
+  const own=T.join(" "),onlyOther=POP_TITLES.includes(own)&&own!=="limbus";
+  const held=P.members.reduce((a,m)=>a+m.has.filter(Boolean).length,0);
+  const tables=onlyOther?"":P.sections.map(sec=>{
+    let runs=sec.runs,narrow=false;
+    if(T.length){
+      const f=sec.runs.map(r=>({...r,idx:r.idx.filter(i=>{const c=P.cols[i];return popHit("Limbus "+sec.title+" "+(r.name||"")+" "+c.loc+" "+c.chip+" "+(c.tp||"")+" "+(c.use||""),T)})})).filter(r=>r.idx.length);
+      if(f.length){runs=f;narrow=true}else if(!memberHit)return "";
+    }
+    const idx=runs.flatMap(r=>r.idx);
+    const rows=P.members.filter(m=>!T.length?idx.some(i=>m.has[i]):narrow?(nameHit(m)||idx.some(i=>m.has[i])):nameHit(m));
+    const grouped=sec.runs.length>1;
+    const cls=(runI,k)=>runI>0&&k===0?' class="sep"':"";
+    const gh=grouped?`<tr class="gh"><th></th>${runs.map((r,ri)=>`<th colspan="${r.idx.length}"${ri?' class="sep"':""}>${esc(r.name)}</th>`).join("")}<th></th></tr>`:"";
+    const hd=runs.map((r,ri)=>r.idx.map((i,k)=>{const c=P.cols[i];return `<th${cls(ri,k)}><span class="loc">${esc(c.loc)}${c.tp?` <span class="tp">${esc(c.tp)}</span>`:""}</span>${c.use?`<span class="sub">Use ${esc(c.use)}</span>`:""}<b>${esc(c.chip)}</b></th>`}).join("")).join("");
+    const body=rows.map(m=>`<tr><td>${SM?(m.name?esc(m.name):`<span class="un">(no name in sheet)</span>`):popName(m.name)}</td>${runs.map((r,ri)=>r.idx.map((i,k)=>`<td${cls(ri,k)}>${m.has[i]?'<span class="have" role="img" aria-label="Has chip">\u2713</span>':'<span class="no" role="img" aria-label="Not held">\u00b7</span>'}</td>`).join("")).join("")}<td class="cnt">${idx.filter(i=>m.has[i]).length}</td></tr>`).join("")||`<tr><td colspan="${idx.length+2}" class="note"><span>${narrow?"No member has this yet.":"No members match that search."}</span></td></tr>`;
+    const tot=runs.map((r,ri)=>r.idx.map((i,k)=>`<td${cls(ri,k)}>${P.members.filter(m=>m.has[i]).length}</td>`).join("")).join("");
+    const all=sec.runs.flatMap(r=>r.idx),cen=all.filter(i=>P.cols[i].central),need=cen.length?cen:all;
+    const cnt=i=>P.members.filter(m=>m.has[i]).length;
+    const sets=need.length?Math.min(...need.map(cnt)):0;
+    const tip=(cen.length?"Central Temenos only. ":"")+need.map(i=>P.cols[i].chip+" "+cnt(i)).join(", ")+". The lowest count sets the number of pops.";
+    const badge=`<span class="sets ${sets?"on":"off"}" title="${esc(tip)}">${burst(18)}<b>${sets}</b> pop set${sets===1?"":"s"} ready</span>`;
+    return `<section><div class="th"><h3>Limbus \u00b7 ${esc(sec.title)}</h3>${badge}</div><div class="xs"><table><thead>${gh}<tr><th>Member</th>${hd}<th><b>Chips</b></th></tr></thead><tbody>${body}</tbody><tfoot><tr><td>Totals</td>${tot}<td>${P.members.reduce((a,m)=>a+idx.filter(i=>m.has[i]).length,0)}</td></tr></tfoot></table></div></section>`;
+  }).join("");
+  const stamp=new Date(P.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+  const limbus=tables?`<div class="panel"><h2>Limbus</h2><p class="note">A check means the member has that chip. ${held} chip${held===1?"":"s"} held in total.${SM?"":` Read from the Limbus Chips tab at ${esc(stamp)}.`}</p>${tables}</div>`:"";
+  const out=limbus+gridPanel("Sea",SEA,SEA_NOTE,T,gridHit("Sea"),SM&&SM.Sea)+gridPanel("Sky",SKY,SKY_NOTE,T,gridHit("Sky"),SM&&SM.Sky)+gridPanel("Misc fights",MISC,MISC_NOTE,T,gridHit("Misc fights"),SM&&SM["Misc fights"]);
+  return out||`<div class="panel"><p class="note">Nothing matches that search. Try a member, an item or a monster name.</p></div>`;
+}
+/* Pop Items (Sample): made-up names and numbers, shown through the same code as Pop items so the layout is identical. Nothing here comes from the sheet. */
+const SAMPLE_POP=(()=>{
+  const chips=["Smoky","Smalt","Magenta","Charcol","","Emerald","Scarlet","Ivory","","Orchid","Cerulean","Silver"];
+  const held={Alder:["Smoky","Magenta"],Brindle:["Smoky","Smalt","Charcol"],Corvin:["Smalt","Magenta","Charcol","Emerald"],Dagny:["Smoky","Orchid"],Elowen:["Scarlet","Cerulean","Silver"],Fenwick:["Magenta","Charcol","Orchid","Cerulean"],Garrick:["Smalt","Silver"],Hollis:["Smoky","Orchid","Ivory"]};
+  const rows=[
+    ["","OMEGA (Apollyon)","","","","","ULTIMA (Temenos)"],
+    ["","Apollyon - NE","Apollyon - SE","Apollyon - NW","Apollyon - SW",".","T - Western","T - Eastern","T - Northern","","Central T - 1F","Central T - 2F","Central T - 3F","."],
+    ["Chip:",...chips],
+    ["Teleport:","(Mea)","(Mea)","(Dem)","(Dem)","","(Holla)","(Holla)","(Holla)","","(Holla)","(Holla)","(Holla)"],
+    ["Use:","-","-","-","-","","-","-","-","","-","-","-"],
+    ["Total POPs:"]
+  ];
+  Object.keys(held).forEach(n=>rows.push([n,...chips.map(c=>c&&held[n].includes(c)?"TRUE":"FALSE")]));
+  return Object.assign(parseLimbus(rows),{at:0});
+})();
+const SAMPLE_GRIDS={
+  Sea:{kind:"count",rows:[
+    ["Brindle",{"HQ Aern Organ":6,"Ghrah M Chips":12,"Second Virtue":2,"Deed of Moderation":1,"HQ Xzomit Organ":1,"Fourth Virtue":1}],
+    ["Corvin",{"HQ Aern Organ":3,"Ghrah M Chips":18,"HQ Euvhi Organ":2,"Second Virtue":1,"Deed of Moderation":1,"HQ Xzomit Organ":1,"First Virtue":1,"Deed of Placidity":1,"HQ Phuabo Organ":1,"Fifth Virtue":1}],
+    ["Elowen",{"HQ Euvhi Organ":2,"Deed of Placidity":1,"Third Virtue":2,"HQ Hpemde Organ":1,"Sixth Virtue":1}]]},
+  Sky:{kind:"check",rows:[
+    ["Alder",{"Gem of the West":1,"Autumnstone":1,"Gem of the East":1,"Springstone":1,"Seal of Byakko":1}],
+    ["Dagny",{"Diorite":1,"Gem of the West":1,"Autumnstone":1,"Gem of the South":1,"Seal of Genbu":1}],
+    ["Garrick",{"Autumnstone":1,"Gem of the North":1,"Gem of the East":1,"Springstone":1,"Summerstone":1,"Seal of Seiryu":1}],
+    ["Hollis",{"Ro'Maeve Water":1,"Seal of Suzaku":1}]]},
+  "Misc fights":{kind:"check",rows:[
+    ["Alder",{"Cloud Evoker":1}],
+    ["Corvin",{"Cloud Evoker":1,"Monarch's Orb":1}]]}
+};
+function sampleView(){
+  return `<h1>Pop Items (Sample)</h1><div class="banner"><b>Sample data</b><p>Every name and number on this tab is made up. It shows how Pop items looks once Sea, Sky and Misc fights are linked to data. The real tab is Pop items.</p></div><div class="row"><input id="pqs" class="wide" type="search" placeholder="Search members, items or monsters" aria-label="Search members, items or monsters" value="${esc(popSampleQuery)}"></div><div class="pop" id="pops">${popBody(SAMPLE_POP,SAMPLE_GRIDS,popSampleQuery)}</div>`;
+}
+function popView(){
+  const e=problems.pop;
+  let notice="";
+  if(e){
+    const [t,x]=explain(e);
+    notice=`<div class="banner err"><b>${esc(pop?"Refresh failed, showing the earlier copy":t)}</b><p>${esc(x)}</p><button type="button" class="btn" data-pop="${needsAsk(e)?"allow":"retry"}">${needsAsk(e)?"Allow and load":"Try again"}</button></div>`;
+  }
+  const head=`<h1>Pop items</h1>${notice}`;
+  if(!pop)return head+(e?"":`<p class="note">Reading the Limbus Chips tab from Google Sheets.</p>`);
+  return `${head}<div class="row"><input id="pq" class="wide" type="search" placeholder="Search members, items or monsters" aria-label="Search members, items or monsters" value="${esc(popQuery)}"></div><div class="pop" id="pop">${popBody()}</div>`;
+}
+function render(){
+  const s=view();
+  document.querySelectorAll("#tabs a").forEach(a=>a.toggleAttribute("aria-current",false));
+  const tab=document.querySelector(`#tabs a[data-v="${s.v==="member"?"standings":s.v==="event"?"events":s.v}"]`);if(tab)tab.setAttribute("aria-current","page");
+  $("tip").hidden=true;
+  $("view").innerHTML=s.v==="popsample"?sampleView():s.v==="pop"?popView():s.v==="min"?minView():!data?"":s.v==="event"?eventView(s.id):s.v==="member"?member(s.who):s.v==="trends"?trends():s.v==="events"?eventsView():s.v==="spent"?spentView():standings();
+}
+
+function banner(title,text,isErr,action){
+  const b=$("banner");b.hidden=false;b.className="banner"+(isErr?" err":"");
+  b.innerHTML=`<b>${esc(title)}</b><p>${esc(text)}</p>`;
+  if(action){const x=document.createElement("button");x.type="button";x.className="btn";x.textContent=action[0];x.onclick=action[1];b.appendChild(x)}
+}
+const DENIED=["file","unreachable","private","needs_reauth","server_not_connected","selection_required","not_in_manifest","blocked_by_policy","approval_required","not_granted","capability_disabled","consent_required"];
+const needsAsk=e=>e.code==="approval_required"||e.code==="consent_required";
+function whyFailed(e,what){
+  const c=e&&e.code,m=((e&&e.message)||"").slice(0,200);
+  if(c==="file")return ["This page was opened as a file and has no relay address","Google only sends data to pages that have a web address. Ask whoever shared this page for the version that includes the relay link, or put the page on a web host."];
+  if(c==="private"||c==="unreachable")return ["Could not load "+what+" from Google","Check the internet connection. If that is fine, the owner may have turned off link sharing (the sheet and the document must both be set to \"Anyone with the link can view\"), or the relay link may have been switched off."+(m?" ("+m+")":"")];
+  return ["Google could not return "+what,m||"Select Try again."];
+}
+const explainDoc=e=>whyFailed(e,"the Min Point Values document");
+const explain=e=>whyFailed(e,"the tracker");
+function redraw(){
+  const f=document.activeElement&&document.activeElement.id;
+  const y=[...document.querySelectorAll(".tbl")].map(x=>x.scrollTop);
+  render();
+  document.querySelectorAll(".tbl").forEach((x,i)=>x.scrollTop=y[i]||0);
+  if((f==="q"||f==="mq"||f==="tq"||f==="pq"||f==="pqs")&&$(f)){const x=$(f);x.focus();x.setSelectionRange(x.value.length,x.value.length)}
+}
+function takeDoc(result){
+  let p=result.payload;if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){}}
+  try{mins={groups:parseDoc(p),at:result.cache?result.cache.storedAt:Date.now()};delete problems.doc}
+  catch(e){problems.doc={code:"tool_error",message:e.message}}
+  if(view().v==="min")redraw();
+}
+function failDoc(e){
+  if(DENIED.includes(e.code))mins=null;
+  problems.doc=e;
+  if(view().v==="min")redraw();
+}
+function takePop(result){
+  let p=result.payload;if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){}}
+  try{
+    if(!p||!Array.isArray(p.values))throw new Error("The Limbus Chips tab returned no rows.");
+    pop=Object.assign(parseLimbus(p.values),{at:result.cache?result.cache.storedAt:Date.now()});delete problems.pop;
+  }catch(e){problems.pop={code:"tool_error",message:e.message}}
+  if(view().v==="pop")redraw();
+}
+function failPop(e){
+  if(DENIED.includes(e.code))pop=null;
+  problems.pop=e;
+  if(view().v==="pop")redraw();
+}
+async function askPop(){
+  try{takePop(await mcp.callTool(SERVER,TOOL,{spreadsheetId:ID,range:POP_RANGE}))}catch(e){failPop(e)}
+}
+async function askDoc(){
+  try{takeDoc(await mcp.callTool(DOCS,DOC_TOOL,{documentId:DOC}))}catch(e){failDoc(e)}
+}
+function update(){
+  if(!raw.members||!raw.history||!(raw.spent||problems.spent))return;
+  try{data=build(raw.members,raw.history,raw.spent,new Date())}catch(e){data=null;banner("The sheet layout has changed",e.message,true);render();return}
+  $("banner").hidden=true;
+  const t=Math.min(...Object.values(stored));
+  $("stamp").textContent="Updated "+new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+  redraw();
+}
+function take(key,result){
+  let p=result.payload;if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){}}
+  if(!p||!Array.isArray(p.values)){fail(key,{code:"tool_error",message:"The "+key+" tab returned no rows."});return}
+  raw[key]=p.values;stored[key]=result.cache?result.cache.storedAt:Date.now();delete problems[key];update();
+}
+function fail(key,e){
+  if(DENIED.includes(e.code)){delete raw[key];data=null}
+  if(key==="spent"){problems.spent=e;update();if(!DENIED.includes(e.code))return}
+  if(data){$("stamp").textContent="Refresh failed, showing earlier data";return}
+  const [t,x]=explain(e);
+  const ask=e.code==="approval_required"||e.code==="consent_required";
+  banner(t,x,true,[ask?"Allow and load":"Try again",ask?askOnce:load]);
+  $("stamp").textContent="Not loaded";render();
+}
+async function askOnce(){
+  for(const key in RANGES){
+    try{take(key,await mcp.callTool(SERVER,TOOL,{spreadsheetId:ID,range:RANGES[key]}))}catch(e){fail(key,e);return}
+  }
+}
+async function load(){
+  if(!mcp)return;
+  stops.forEach(s=>s());stops=[];
+  try{await mcp.invalidate(SERVER,TOOL)}catch(e){}
+  try{await mcp.invalidate(DOCS,DOC_TOOL)}catch(e){}
+  stops.push(mcp.watchTool(DOCS,DOC_TOOL,{documentId:DOC},ev=>ev.type==="data"?takeDoc(ev.result):failDoc(ev.error),{refetchInterval:300000}));
+  stops.push(mcp.watchTool(SERVER,TOOL,{spreadsheetId:ID,range:POP_RANGE},ev=>ev.type==="data"?takePop(ev.result):failPop(ev.error),{refetchInterval:300000}));
+  for(const key in RANGES){
+    stops.push(mcp.watchTool(SERVER,TOOL,{spreadsheetId:ID,range:RANGES[key]},ev=>ev.type==="data"?take(key,ev.result):fail(key,ev.error),{refetchInterval:300000}));
+  }
+}
+
+/* ---- Loader: reads the shared Google Sheet and Doc directly (no API key, no claude.ai connectors). ---- */
+const REFRESH_MS=300000;
+/* Optional relay: the web address of the Apps Script from dkp-relay.gs. When it is set, the page reads Google through
+   it, which also works when the page is opened as a plain file (double-clicked). Leave empty to read Google directly. */
+const RELAY_URL="";
+/* Tab ids (gid in the sheet's web address) for each tab the dashboard reads. */
+const GIDS={"Members":0,"DKP History":801964407,"Points Spent":1417364870,"Limbus Chips":2058224507};
+function parseCsv(t){
+  const rows=[];let row=[],f="",q=false;
+  t=t.replace(/^\uFEFF/,"");
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===","){row.push(f);f=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}
+    else f+=c;
+  }
+  if(f!==""||row.length){row.push(f);rows.push(row)}
+  const out=rows.map(r=>{let n=r.length;while(n>0&&r[n-1]==="")n--;return r.slice(0,n)});
+  while(out.length&&!out[out.length-1].length)out.pop();
+  return out;
+}
+/* "A1:Z500" -> how many columns and rows to keep. */
+function rangeSize(a1){
+  const m=a1.match(/:([A-Z]+)(\d+)$/);if(!m)return [Infinity,Infinity];
+  return [m[1].split("").reduce((n,c)=>n*26+c.charCodeAt(0)-64,0),+m[2]];
+}
+let relayNow=null;
+function relayBundle(){
+  if(relayNow&&Date.now()-relayNow.at<15000)return relayNow.p;
+  const p=new Promise((resolve,reject)=>{
+    const name="__dkp"+Date.now().toString(36)+Math.floor(Math.random()*1e6);
+    const s=document.createElement("script");
+    let timer=null;
+    const done=()=>{clearTimeout(timer);delete window[name];s.remove()};
+    timer=setTimeout(()=>{done();reject({code:"unreachable"})},30000);
+    window[name]=d=>{done();if(d&&d.ok)resolve(d);else reject({code:"private",message:(d&&d.error)||"The relay returned an error."})};
+    s.onerror=()=>{done();reject({code:"unreachable"})};
+    s.src=RELAY_URL+(RELAY_URL.includes("?")?"&":"?")+"callback="+name+"&t="+Date.now();
+    document.head.appendChild(s);
+  });
+  relayNow={at:Date.now(),p};
+  p.catch(()=>{if(relayNow&&relayNow.p===p)relayNow=null});
+  return p;
+}
+async function grab(url){
+  if(location.protocol==="file:")throw {code:"file"};
+  let r;
+  try{r=await fetch(url)}catch(e){throw {code:"unreachable"}}
+  if(!r.ok)throw {code:"private",message:"Google answered with status "+r.status+"."};
+  return r.text();
+}
+async function sheetValues(a){
+  const tab=a.range.split("!")[0].replace(/^'|'$/g,"");
+  if(!(tab in GIDS))throw {code:"tool_error",message:"Unknown tab "+tab+"."};
+  const text=RELAY_URL?(await relayBundle()).sheets[tab]:await grab("https://docs.google.com/spreadsheets/d/"+a.spreadsheetId+"/export?format=csv&gid="+GIDS[tab]);
+  if(typeof text!=="string")throw {code:"private",message:"The relay sent no data for "+tab+"."};
+  if(/^\s*<(!doctype|html)/i.test(text))throw {code:"private",message:"Google returned a web page instead of the sheet."};
+  const [cols,rows]=rangeSize(a.range.split("!")[1]||"");
+  return {values:parseCsv(text).slice(0,rows).map(r=>r.slice(0,cols))};
+}
+/* The document comes as HTML. This rebuilds the paragraphs and tables the parser expects. */
+function htmlToDoc(h){
+  const d=new DOMParser().parseFromString(h,"text/html");
+  const css=[...d.querySelectorAll("style")].map(s=>s.textContent).join("");
+  const strike=new Set();
+  for(const m of css.matchAll(/\.([\w-]+)\{([^}]*)\}/g))if(/text-decoration:[^;}]*line-through/.test(m[2]))strike.add(m[1]);
+  const struck=el=>[...el.classList].some(c=>strike.has(c))||/^(S|STRIKE|DEL)$/.test(el.tagName);
+  const runs=(node,out,st)=>{
+    node.childNodes.forEach(n=>{
+      if(n.nodeType===3)out.push({textRun:{content:n.nodeValue,textStyle:st?{strikethrough:true}:{}}});
+      else if(n.nodeType===1){
+        if(n.tagName==="BR")out.push({textRun:{content:"\n",textStyle:{}}});
+        else if(!/^(UL|OL|STYLE|SCRIPT)$/.test(n.tagName))runs(n,out,st||struck(n));
+      }
+    });
+    return out;
+  };
+  const para=(el,style)=>({paragraph:{paragraphStyle:{namedStyleType:style},elements:runs(el,[],struck(el))}});
+  const blocks=root=>{
+    const out=[];
+    root.childNodes.forEach(n=>{
+      if(n.nodeType!==1)return;
+      const t=n.tagName;
+      if(/^H[1-6]$/.test(t))out.push(para(n,"HEADING_"+t[1]));
+      else if(t==="P")out.push(para(n,n.classList.contains("title")?"TITLE":n.classList.contains("subtitle")?"SUBTITLE":"NORMAL_TEXT"));
+      else if(t==="UL"||t==="OL")n.querySelectorAll(":scope > li").forEach(li=>{out.push(para(li,"NORMAL_TEXT"));out.push(...blocks(li))});
+      else if(t==="TABLE")out.push({table:{tableRows:[...n.querySelectorAll(":scope > tbody > tr, :scope > tr")].map(tr=>({tableCells:[...tr.children].map(td=>({content:blocks(td)}))}))}});
+      else if(!/^(STYLE|SCRIPT|HEAD)$/.test(t))out.push(...blocks(n));
+    });
+    return out;
+  };
+  return {body:{content:blocks(d.body)}};
+}
+async function docPayload(a){
+  const text=RELAY_URL?(await relayBundle()).doc:await grab("https://docs.google.com/document/d/"+a.documentId+"/export?format=html");
+  if(typeof text!=="string")throw {code:"private",message:"The relay sent no document text."};
+  if(!/<(p|h[1-6]|table)[\s>]/i.test(text))throw {code:"private",message:"Google returned a page with no document text."};
+  return htmlToDoc(text);
+}
+const googleLoader={
+  async callTool(server,tool,args){
+    const payload=tool==="get_values"?await sheetValues(args):await docPayload(args);
+    return {payload,cache:{storedAt:Date.now()}};
+  },
+  async invalidate(){},
+  watchTool(server,tool,args,cb,opts){
+    let stopped=false,timer=null;
+    const run=async()=>{
+      try{const result=await googleLoader.callTool(server,tool,args);if(!stopped)cb({type:"data",result})}
+      catch(e){if(!stopped)cb({type:"error",error:e&&e.code?e:{code:"tool_error",message:String(e&&e.message||e)}})}
+      if(!stopped)timer=setTimeout(run,(opts&&opts.refetchInterval)||REFRESH_MS);
+    };
+    run();
+    return ()=>{stopped=true;clearTimeout(timer)};
+  }
+};
+
+$("view").addEventListener("click",e=>{
+  const d=e.target.closest("[data-doc]");
+  if(d){if(d.dataset.doc==="allow")askDoc();else load();return}
+  const pp=e.target.closest("[data-pop]");
+  if(pp){if(pp.dataset.pop==="allow")askPop();else load();return}
+  const s=e.target.closest("[data-sort]");
+  if(s){const k=s.dataset.sort;sort={k,dir:sort.k===k?-sort.dir:(k==="name"||k==="no"?1:-1)};render();return}
+  const pg=e.target.closest("[data-page]");
+  if(pg){const d=pg.dataset.page;page+=+d;$("tbody").innerHTML=trendBody();const b=$("view").querySelector(`[data-page="${d}"]:not([disabled])`);if(b)b.focus();return}
+  const ev=e.target.closest("tr[data-e]");
+  if(ev&&!e.target.closest("a")){location.hash="e-"+ev.dataset.e;return}
+  const row=e.target.closest("tr[data-m]");
+  if(row&&!e.target.closest("a"))location.hash="m-"+row.dataset.m;
+});
+$("view").addEventListener("input",e=>{if(e.target.id==="mq"){minQuery=e.target.value;$("cards").innerHTML=minCards()}});
+$("view").addEventListener("input",e=>{
+  if(e.target.id==="q"){query=e.target.value;$("rows").innerHTML=standingsRows();$("skpis").innerHTML=standingsKpis()}
+  if(e.target.id==="pq"){popQuery=e.target.value;$("pop").innerHTML=popBody()}
+  if(e.target.id==="pqs"){popSampleQuery=e.target.value;$("pops").innerHTML=popBody(SAMPLE_POP,SAMPLE_GRIDS,popSampleQuery)}
+  if(e.target.id==="tq"){trendQuery=e.target.value;page=0;$("tbody").innerHTML=trendBody()}
+});
+$("view").addEventListener("change",e=>{
+  if(e.target.id==="filter"){filter=e.target.value;page=0;$("tbody").innerHTML=trendBody()}
+  if(e.target.id==="per"){per=+e.target.value;page=0;$("tbody").innerHTML=trendBody();$("per").focus()}
+  if(e.target.id==="who")location.hash="m-"+e.target.value;
+});
+function showTip(el,x,y){
+  const t=$("tip");t.textContent=el.dataset.tip;t.hidden=false;
+  t.style.left=Math.max(6,Math.min(x+12,innerWidth-t.offsetWidth-6))+"px";
+  t.style.top=Math.max(6,y-t.offsetHeight-10)+"px";
+}
+document.addEventListener("pointermove",e=>{const el=e.target.closest&&e.target.closest("[data-tip]");if(el)showTip(el,e.clientX,e.clientY);else $("tip").hidden=true});
+document.addEventListener("focusin",e=>{if(e.target.dataset&&e.target.dataset.tip){const r=e.target.getBoundingClientRect();showTip(e.target,r.left,r.top)}});
+document.addEventListener("focusout",()=>{$("tip").hidden=true});
+addEventListener("hashchange",e=>{const old=e.oldURL.split("#")[1]||"";cameFrom=old==="trends"||old.startsWith("m-")?old:"";render();scrollTo(0,0)});
+$("refresh").onclick=load;
+const THEMES=["auto","light","dark"];
+function theme(t){
+  if(t==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
+  $("theme").textContent="Theme: "+t[0].toUpperCase()+t.slice(1);
+  try{localStorage.setItem("dkp-theme",t)}catch(e){}
+}
+let mode="auto";try{mode=localStorage.getItem("dkp-theme")||"auto"}catch(e){}
+if(!THEMES.includes(mode))mode="auto";theme(mode);
+$("theme").onclick=()=>{mode=THEMES[(THEMES.indexOf(mode)+1)%3];theme(mode)};
+render();
+mcp=googleLoader;
+load();
+</script>
+</body>
+</html>
