@@ -37,6 +37,54 @@ h2{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--gold);font:7
 .kpi .k{font:700 10.5px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .kpi .n{font:900 26px var(--head);font-variant-numeric:tabular-nums}
 .kpi .d,.note{font-size:13px;color:var(--muted)}
+.payall{border-collapse:separate;border-spacing:0}
+.payall th,.payall td{white-space:nowrap}
+.payall th:nth-child(-n+2),.payall td:nth-child(-n+2){position:sticky;background:var(--surface);z-index:1}
+.payall th:first-child,.payall td:first-child{left:0;width:132px;min-width:132px;max-width:132px;overflow:hidden;text-overflow:ellipsis}
+.payall th:nth-child(2),.payall td:nth-child(2){left:152px;width:136px;min-width:136px;box-shadow:1px 0 0 var(--line)}
+.payall th:nth-child(-n+2){z-index:2}
+.payall th:nth-child(n+3),.payall td:nth-child(n+3){min-width:120px}
+@media(max-width:520px){.payall th,.payall td{padding:7px 6px;font-size:13px}.payall th:first-child,.payall td:first-child{width:92px;min-width:92px;max-width:92px}.payall th:nth-child(2),.payall td:nth-child(2){left:104px;width:112px;min-width:112px}}
+.fold summary{display:flex;align-items:baseline;gap:8px;cursor:pointer;padding:9px 4px;border-bottom:1px solid var(--line);font-weight:600;list-style:none;font-variant-numeric:tabular-nums}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::before{content:"▸";color:var(--muted);width:12px}
+.fold[open] summary::before{content:"▾"}
+.fold .label{margin-right:auto}
+.line{display:flex;justify-content:space-between;gap:12px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.fold .line{padding-left:24px}
+.line a{font-weight:600;text-decoration:none}
+.line.total{font-weight:700}
+.pays .line.total{align-items:baseline;font-size:22px;border-bottom-width:2px}
+.pays .fold summary{font-size:18px}
+.due{color:var(--bad);background:var(--bads);border-radius:6px;padding:0 7px;font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cols.fit{gap:2px}
+.cols.fit .grp{min-width:3px}
+.cols.fit .x{align-self:flex-start}
+.fold.group summary{background:color-mix(in srgb,var(--accent) 13%,transparent);border-bottom:0;border-radius:6px;padding:7px 10px;margin-bottom:6px}
+.fold.group .label{color:var(--accent);font-size:16px}
+.fold.group .count{font-size:13px;font-weight:400;color:var(--muted)}
+.fold.group .gear{padding-left:22px}
+.cluster{margin:16px 0 10px;padding:7px 12px;border-radius:6px;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);font-size:16px}
+.zbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.zbtns button{font:600 14px var(--body);padding:7px 16px;min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);cursor:pointer}
+.zbtns button[aria-pressed=true]{background:var(--brand);border-color:var(--gold);color:#fff}
+.zone{margin:6px 0 4px}
+.zone h3{margin:14px 0 6px}
+.zone h3.zonename{font-size:16px}
+.cards .dyn th,.cards .dyn td{text-align:left;vertical-align:top}
+.cards .dyn thead th{vertical-align:bottom}
+.cards .dyn .m{text-align:right;width:1%;white-space:nowrap;padding-right:14px}
+.cards .dyn tbody td{border-bottom:1px solid var(--line)}
+.cards .dyn tr.end td{border-bottom:2px solid var(--brand)}
+.cards .dyn th.job{width:62px;text-align:center}
+.cards .dyn tbody th.job{position:static;vertical-align:middle;background:var(--brand);color:#fff;font-size:13px;border-bottom:3px solid var(--surface)}
+.cards .dyn th.slot{position:static;border-bottom:2px solid var(--brand);color:var(--fg)}
+.cards .dyn .setname{display:block;font-size:13px;color:var(--fg)}
+@media (max-width:760px){.dynwrap{overflow-x:auto}.cards .dyn tbody th.job{position:sticky;left:0}.cards .dyn th,.cards .dyn td{padding-left:5px;padding-right:5px}}
+.paystrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.paystrip span{display:block;font-size:12px;color:var(--muted)}
+.paystrip b{font-size:15px;font-variant-numeric:tabular-nums}
 .panel{padding:16px 18px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;align-items:start}
 .col{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -77,7 +125,7 @@ td a:hover{text-decoration:underline}
 .tip{position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:6px 10px;font-size:13px;white-space:pre-line}
 .avatar{width:54px;height:54px;border-radius:50%;background:var(--brand);color:#fff;border:3px solid var(--gold);display:grid;place-items:center;font:900 18px var(--head);flex:none}
 .gear{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 0}
-.gear b{width:64px}
+.gear b{width:104px}
 .chip{padding:3px 11px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line);color:var(--muted)}
 .chip.on{background:var(--oks);border-color:var(--ok);color:var(--ok)}
 .cards{columns:340px;column-gap:16px}
@@ -153,13 +201,14 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
     <a href="#trends" data-v="trends">Trends</a>
     <a href="#events" data-v="events">Events</a>
     <a href="#spent" data-v="spent">Points spent</a>
+    <a href="#payouts" data-v="payouts">Payouts</a>
     <a href="#min" data-v="min">Min points</a>
     <a href="#pop" data-v="pop">Pop items</a>
     <a href="#popsample" data-v="popsample">Pop Items (Sample)</a>
   </nav>
   <div id="banner" class="banner" role="status"><b>Loading the tracker</b><p>Reading the Google Sheet.</p></div>
   <main id="view" class="col"></main>
-  <footer>Live from the Empyrean DKP Tracker. Current and last month totals are added up from the DKP History tab by calendar month. Available DKP is the sheet's Total DKP column. Min points are read from the Min Point Values document. Pop items are read from the Limbus Chips tab. Pop Items (Sample) shows made-up data.</footer>
+  <footer>Live from the Empyrean DKP Tracker. Current and last month totals are added up from the DKP History tab by calendar month. Available DKP is the sheet's Total DKP column. Min points are read from the Min Point Values document. Pop items are read from the Limbus Chips tab. Payouts are read from the Monthly DKP Payout sheet. Pop Items (Sample) shows made-up data.</footer>
 </div>
 <div class="tip" id="tip" hidden></div>
 
@@ -275,6 +324,55 @@ const WIKI_SECTIONS=[["HENMs",/\bhenms?\b/i,HENM_DROPS],["Sky",/\b(sky|byakko|ge
 /* Item names compare without apostrophes or case, so "Ruckes Rung" matches "Rucke's Rung". */
 const itemKey=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/\s+/g," ").trim();
 const points=c=>{const m=String(c).match(/\d+(\.\d+)?/);return m?+m[0]:-1};
+/* Items left off the Min points tab because they are not equipment. */
+const NOT_GEAR=new Set(["damascene cloth", "damascus ingot", "protectra v", "venomous claw", "lungo-nango jadeshell", "mammet fiber", "montiont silverpiece", "one hundred byne bill", "sovereign coat", "terminal alloy", "antarctic wind", "beetle blood", "orichalcum ingot", "seal of suzaku", "shining cloth", "siren's hair", "suzaku's scythe", "scroll of quake", "scroll of raise iii", "scroll of shellra v", "behemoth hide", "byakko's axe", "divine log", "malboro fiber", "oxblood", "seal of byakko", "zephyr", "adaman ingot", "adamantoise shell", "arctic wind", "seal of genbu", "dragon blood", "dragon heart", "dragon meat", "dragon talon", "east wind", "seal of seiryu", "seiryu's sword"]);
+const notGear=name=>NOT_GEAR.has(String(name).replace(/’/g,"'").replace(/\s+/g," ").trim().toLowerCase());
+/* Dynamis drops, copied from each zone's page on the HorizonXI wiki (Dynamis_-_<zone>) on Dec 29, 2026.
+   Dancer and Scholar gear is left out. The job comes from the first word of the item name. */
+const JOBS=[["WAR","Warrior's"],["MNK","Melee"],["WHM","Cleric's"],["BLM","Sorcerer's"],["RDM","Duelist's"],["THF","Assassin's"],["PLD","Valor"],["DRK","Abyss"],["BST","Monster"],["BRD","Bard's"],["RNG","Scout's"],["SAM","Saotome"],["NIN","Koga"],["DRG","Wyrm"],["SMN","Summoner's"],["BLU","Mirage"],["COR","Commodore"],["PUP","Pantin"]];
+const DYN={
+"Bastok":{relic:"Abyss Sollerets,Assassin's Vest,Bard's Cuffs,Duelist's Gloves,Melee Gaiters,Monster Jackcoat,Saotome Kote,Sorcerer's Tonban,Summoner's Bracers,Valor Coronet,Wyrm Brais,Commodore Bottes,Mirage Shalwar"},
+"Jeuno":{relic:"Abyss Flanchard,Assassin's Poulaines,Bard's Slippers,Cleric's Pantaloons,Duelist's Tights,Koga Kyahan,Melee Gloves,Saotome Sune-Ate,Scout's Beret,Sorcerer's Sabots,Warrior's Mufflers,Wyrm Finger Gauntlets,Pantin Churidars,Commodore Gants"},
+"San d'Oria":{relic:"Bard's Roundlet,Cleric's Cap,Duelist's Boots,Koga Hakama,Melee Hose,Monster Trousers,Scout's Braccae,Summoner's Pigaches,Valor Gauntlets,Warrior's Calligae,Wyrm Greaves,Mirage Bazubands,Pantin Babouches,Commodore Trews"},
+"Windurst":{relic:"Abyss Gauntlets,Assassin's Bonnet,Cleric's Duckbills,Koga Hatsuburi,Monster Helm,Saotome Haidate,Scout's Bracers,Sorcerer's Gloves,Summoner's Spats,Valor Leggings,Warrior's Mask,Pantin Dastanas,Mirage Charuqs"},
+"Beaucedine":{relic:"Warrior's Cuisses,Melee Cyclas,Cleric's Bliaut,Sorcerer's Coat,Duelist's Tabard,Assassin's Culottes,Valor Breeches,Abyss Cuirass,Monster Gaiters,Bard's Justaucorps,Scout's Socks,Saotome Domaru,Koga Chainmail,Wyrm Mail,Summoner's Doublet,Mirage Jubbah,Commodore Frac,Pantin Tobe"},
+"Xarcabard":{relic:"Warrior's Lorica,Melee Crown,Cleric's Mitts,Sorcerer's Petasos,Duelist's Chapeau,Assassin's Armlets,Valor Surcoat,Abyss Burgeonet,Monster Gloves,Bard's Cannions,Scout's Jerkin,Saotome Kabuto,Koga Tekko,Wyrm Armet,Summoner's Horn,Mirage Keffiyeh,Commodore Tricorne,Pantin Taj"},
+"Buburimu":{relic:"Warrior's Mufflers,Melee Hose,Cleric's Cap,Sorcerer's Gloves,Duelist's Gloves,Assassin's Vest,Valor Gauntlets,Abyss Gauntlets,Monster Jackcoat,Bard's Roundlet,Scout's Braccae,Saotome Haidate,Koga Kyahan,Wyrm Greaves,Summoner's Bracers,Mirage Shalwar,Commodore Gants,Pantin Babouches",
+  minus:"Warrior's Mufflers,Melee Gloves,Cleric's Mitts,Sorcerer's Gloves,Duelist's Gloves,Assassin's Armlets,Valor Gauntlets,Abyss Gauntlets,Monster Gloves,Bard's Cuffs,Scout's Bracers,Saotome Kote,Koga Tekko,Wyrm Finger Gauntlets,Summoner's Bracers,Mirage Bazubands,Commodore Gants,Pantin Dastanas",
+  acc:"Warrior's Stone,Melee Cape,Sorcerer's Belt,Duelist's Belt,Valor Cape,Abyss Cape,Bard's Cape,Scout's Belt,Koga Sarashi,Wyrm Belt,Mirage Mantle,Pantin Cape"},
+"Qufim":{relic:"Warrior's Mask,Melee Gloves,Cleric's Pantaloons,Sorcerer's Tonban,Duelist's Tights,Assassin's Poulaines,Valor Coronet,Abyss Flanchard,Monster Trousers,Bard's Cuffs,Scout's Beret,Saotome Kote,Koga Hatsuburi,Wyrm Finger Gauntlets,Summoner's Pigaches,Pantin Dastanas,Mirage Bazubands,Commodore Bottes",
+  minus:"Warrior's Calligae,Melee Gaiters,Cleric's Duckbills,Sorcerer's Sabots,Duelist's Boots,Assassin's Poulaines,Valor Leggings,Abyss Sollerets,Monster Gaiters,Bard's Slippers,Scout's Socks,Saotome Sune-Ate,Koga Kyahan,Wyrm Greaves,Summoner's Pigaches,Mirage Charuqs,Commodore Bottes,Pantin Babouches",
+  acc:"Abyss Cape,Assassin's Cape,Cleric's Belt,Duelist's Belt,Melee Cape,Monster Belt,Saotome Koshi-Ate,Scout's Belt,Summoner's Cape,Wyrm Belt,Pantin Cape,Commodore Belt"},
+"Valkurm":{relic:"Warrior's Calligae,Melee Gaiters,Cleric's Duckbills,Sorcerer's Sabots,Duelist's Boots,Assassin's Bonnet,Valor Leggings,Abyss Sollerets,Monster Helm,Bard's Slippers,Scout's Bracers,Saotome Sune-Ate,Koga Hakama,Wyrm Brais,Summoner's Spats,Mirage Charuqs,Commodore Trews,Pantin Churidars",
+  minus:"Warrior's Mask,Melee Crown,Cleric's Cap,Sorcerer's Petasos,Duelist's Chapeau,Assassin's Bonnet,Valor Coronet,Abyss Burgeonet,Monster Helm,Bard's Roundlet,Scout's Beret,Saotome Kabuto,Koga Hatsuburi,Wyrm Armet,Summoner's Horn,Mirage Keffiyeh,Commodore Tricorne,Pantin Taj",
+  acc:"Assassin's Cape,Bard's Cape,Cleric's Belt,Koga Sarashi,Monster Belt,Saotome Koshi-Ate,Sorcerer's Belt,Summoner's Cape,Valor Cape,Warrior's Stone,Mirage Mantle,Commodore Belt"},
+"Tavnazia":{relic:"Warrior's Cuisses,Warrior's Lorica,Melee Crown,Melee Cyclas,Cleric's Bliaut,Cleric's Mitts,Sorcerer's Coat,Sorcerer's Petasos,Duelist's Chapeau,Duelist's Tabard,Assassin's Armlets,Assassin's Culottes,Valor Breeches,Valor Surcoat,Abyss Burgeonet,Abyss Cuirass,Monster Gaiters,Monster Gloves,Bard's Cannions,Bard's Justaucorps,Scout's Jerkin,Scout's Socks,Saotome Domaru,Saotome Kabuto,Koga Chainmail,Koga Tekko,Wyrm Armet,Wyrm Mail,Summoner's Doublet,Summoner's Horn,Pantin Tobe,Pantin Taj,Mirage Keffiyeh,Mirage Jubbah,Commodore Tricorne,Commodore Frac",
+  minus:"Warrior's Lorica,Warrior's Cuisses,Melee Cyclas,Melee Hose,Cleric's Bliaut,Cleric's Pantaloons,Sorcerer's Coat,Sorcerer's Tonban,Duelist's Tabard,Duelist's Tights,Assassin's Vest,Assassin's Culotte,Valor Surcoat,Valor Breeches,Abyss Cuirass,Abyss Flanchard,Monster Jackcoat,Monster Trousers,Bard's Justaucorps,Bard's Cannions,Scout's Jerkin,Scout's Braccae,Saotome Domaru,Saotome Haidate,Koga Chainmail,Koga Hakama,Wyrm Mail,Wyrm Brais,Summoner's Doublet,Summoner's Spats,Mirage Jubbah,Mirage Shalwar,Commodore Frac,Commodore Trews,Pantin Tobe,Pantin Churidars",
+  acc:"",hydra:[["Mage Set","WHM BLM RDM BRD SMN","Beret,Doublet,Gloves,Brais,Gaiters"],["Melee/Tank Set","WAR PLD DRK","Salade,Haubert,Moufles,Brayettes,Sollerets"],["Fellow Set","Melee jobs","Tiara,Harness,Mittens,Tights,Spats"]]}};
+const SLOTS=["Head","Body","Hands","Legs","Feet"];
+const DYNAMIS=[["Cities",["Bastok","Jeuno","San d'Oria","Windurst"]],["Ice",["Beaucedine","Xarcabard"]],["Dreamlands",["Buburimu","Qufim","Tavnazia","Valkurm"]]];
+const DYN_KINDS=[["relic","Relic",""],["minus","Relic -1"," -1"],["acc","Accessory",""]];
+/* One group per zone. An item takes the document's value if the document lists it; the document's
+   Dynamis Lord drops move into Xarcabard. */
+function addDynamis(groups){
+  const isLord=g=>!g.family&&/dynamis lord|\(DL\)/i.test(g.title);
+  const lord=groups.filter(isLord),others=groups.filter(g=>!isLord(g));
+  const listed=new Map();groups.forEach(g=>g.rows.forEach(r=>listed.set(itemKey(r.name||r.item),r.cost)));
+  const cost=item=>listed.get(itemKey(item))||"--";
+  return others.concat(DYNAMIS.flatMap(([cluster,zones])=>zones.map(title=>{
+    const Z=DYN[title],rows=[];
+    DYN_KINDS.forEach(([kind,,suffix])=>(Z[kind]?Z[kind].split(","):[]).forEach(n=>{
+      const item=n+suffix,job=JOBS.find(j=>n.split(" ")[0]===j[1])[0];
+      rows.push({item,job,kind,sub:"",cost:cost(item)});
+    }));
+    (Z.hydra||[]).forEach(([set,jobs,pieces])=>pieces.split(",").forEach((p,slot)=>{
+      const item="Hydra "+p;rows.push({item,job:jobs,set,slot,kind:"hydra",sub:"",cost:cost(item)});
+    }));
+    if(title==="Xarcabard")rows.push(...lord.flatMap(g=>g.rows).map(r=>({...r,kind:"lord",job:""})).sort(byPoints));
+    return {family:"Dynamis",cluster,title,rows,notes:title==="Xarcabard"?lord.flatMap(g=>g.notes):[]};
+  })));
+}
+const byPoints=(a,b)=>points(b.cost)-points(a.cost)||a.item.localeCompare(b.item,"en",{sensitivity:"base"});
 function parseDoc(payload){
   const doc=payload&&payload.content&&(payload.content.tabs||payload.content.body)?payload.content:payload;
   const bodies=[];
@@ -317,7 +415,7 @@ function parseDoc(payload){
     });
     if(pending.length)groups.push({title:prefix+"Other text",rows:[],notes:pending});
   });
-  return arrange(groups);
+  return addDynamis(arrange(groups)).map(g=>({...g,rows:g.rows.filter(r=>!notGear(r.item))})).filter(g=>g.rows.length||g.notes.length);
 }
 function arrange(groups){
   const out=[];
@@ -406,10 +504,29 @@ function parseLimbus(rows){
   members.sort((a,b)=>(!a.name-!b.name)||a.name.localeCompare(b.name,undefined,{sensitivity:"base"}));
   return {cols,sections,members};
 }
+/* One payout tab per month, named like "Oct 2026". Rows and columns are found by their labels. */
+const PAY_TAB=/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* (\d{4})$/i;
+function payKey(title){const m=String(title).trim().match(PAY_TAB);return m?+m[2]*12+["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(m[1].toLowerCase()):null}
+const payNum=x=>{const n=parseFloat(String(x??"").replace(/[^0-9.\-]/g,""));return isNaN(n)?0:n};
+function parsePay(title,rows){
+  const low=x=>String(x??"").toLowerCase().replace(/\s+/g," ").trim();
+  const h=rows.findIndex(r=>["member name","name"].includes(low(r&&r[0])));
+  if(h<0)throw new Error("The "+title+" payout tab has no Member Name header.");
+  const col=n=>rows[h].findIndex(x=>low(x)===n);
+  const at={dkp:col("dkp points"),status:col("eligibility status"),share:col("payout share %"),gil:col("gil payout"),paid:col("paid status")};
+  const missing=Object.keys(at).filter(k=>at[k]<0);
+  if(missing.length)throw new Error("The "+title+" payout tab is missing columns: "+missing.join(", ")+".");
+  const info=label=>{for(const r of rows.slice(0,h)){const i=(r||[]).findIndex(x=>low(x)===label);if(i>=0)return r[i+1]??""}return ""};
+  const list=rows.slice(h+1).filter(r=>r&&String(r[0]??"").trim()).map(r=>({name:String(r[0]).trim(),dkp:payNum(r[at.dkp]),eligible:low(r[at.status])==="eligible",share:String(r[at.share]??""),gil:payNum(r[at.gil]),paid:low(r[at.paid])==="true"}));
+  return {title,key:payKey(title),pot:payNum(info("monthly gil pot")),rate:payNum(info("gil rate per dkp")),given:payNum(info("total gil distributed")),minPct:String(info("min dkp % required")),maxDkp:String(info("max available dkp")),cutoff:String(info("cutoff dkp required")),eligibleDkp:String(info("total eligible dkp")),sheetCount:String(info("eligible members count")),eligible:list.filter(x=>x.eligible).length,rows:list};
+}
 /*CORE-END*/
 
 const ID="1dBlYmbRNJ7sWlsSeARyJDKzfOvD5sNx39Ii4_DGNhK8",SERVER="Google Sheets",TOOL="get_values";
 const DOC="15RbBWfPkVpHoviqGYIoXSsS3SHuislvTSLzTLHH-dhU",DOCS="Google Docs",DOC_TOOL="read_doc";
+const PAY_ID="1nNA1rIDMdQUAVaHONuHDK-cE4KlfaddYyUIMFeOs4mM",META_TOOL="get_spreadsheet";
+const PAY_META={spreadsheetId:PAY_ID,fields:["sheets.properties.sheetId","sheets.properties.title"]};
+const payArgs=title=>({spreadsheetId:PAY_ID,range:"'"+title+"'!A1:F300"});
 const POP_RANGE="'Limbus Chips'!A1:Z200";
 const RANGES={members:"Members!A1:Z500",history:"'DKP History'!A1:ZZ500",spent:"'Points Spent'!A1:D2000"};
 const $=id=>document.getElementById(id);
@@ -419,9 +536,9 @@ const slug=s=>s.replace(/[^A-Za-z0-9]+/g,"-");
 const monthName=k=>MONTHS[((k%12)+12)%12]+" "+Math.floor(k/12);
 const sum=(a,f)=>r2(a.reduce((s,x)=>s+f(x),0));
 const raw={},stored={},problems={};
-let data=null,mins=null,pop=null,popQuery="",popSampleQuery="",minQuery="",trendQuery="",page=0,per=15,cameFrom="",sort={k:"no",dir:1},query="",filter="all",mcp=null,stops=[];
+let pay=null,payRaw={},payTitles=[],payWatched=new Set(),paySel="",payQuery="",data=null,mins=null,pop=null,popQuery="",popSampleQuery="",minQuery="",dynOpen={},trendQuery="",page=0,per=15,cameFrom="",sort={k:"no",dir:1},query="",filter="all",mcp=null,stops=[];
 
-function view(){const h=location.hash.slice(1);return h.startsWith("e-")?{v:"event",id:h.slice(2)}:h.startsWith("m-")?{v:"member",who:h.slice(2)}:{v:["trends","events","spent","min","pop","popsample"].includes(h)?h:"standings"}}
+function view(){const h=location.hash.slice(1);return h.startsWith("e-")?{v:"event",id:h.slice(2)}:h.startsWith("m-")?{v:"member",who:h.slice(2)}:{v:["trends","events","spent","payouts","min","pop","popsample"].includes(h)?h:"standings"}}
 const kpi=(k,n,d)=>`<div class="kpi"><div class="k">${esc(k)}</div><div class="n">${esc(n)}</div><div class="d">${esc(d)}</div></div>`;
 const link=n=>`<a href="#m-${esc(slug(n))}">${esc(n)}</a>`;
 const legend=(a,b)=>`<div class="legend"><span><i style="background:var(--s1)"></i>${esc(a)}</span><span><i style="background:var(--s2)"></i>${esc(b)}</span></div>`;
@@ -492,6 +609,156 @@ function eventView(id){
 function spentView(){
   return `<h1>Points spent</h1><div class="panel">${problems.spent?`<p class="note">The Points Spent tab could not be read.</p>`:spentTable(data.spent)}</div>`;
 }
+const gil=n=>Math.round(n).toLocaleString("en-US")+" gil";
+const payWait=m=>m.pot<=0;
+/* Payout names are typed separately from the Members tab, so a shortened or longer spelling still counts when only one member fits. */
+function payMember(name){
+  const M=data?data.members:[],k=name.toLowerCase();
+  const exact=M.find(x=>x.name.toLowerCase()===k);
+  if(exact)return exact;
+  const near=M.filter(x=>{const n=x.name.toLowerCase();return (n.length>=4&&k.startsWith(n))||(k.length>=4&&n.startsWith(k))});
+  return near.length===1?near[0]:null;
+}
+function payRowsFor(m){
+  return pay.months.map(mo=>({mo,r:mo.rows.find(r=>r.name.toLowerCase()===m.name.toLowerCase())||mo.rows.find(r=>payMember(r.name)===m)}));
+}
+function payNotice(){
+  const e=problems.pay;if(!e)return "";
+  const [t,x]=explain(e);
+  return `<div class="banner err"><b>${esc(pay?"Payouts could not be refreshed in full":t)}</b><p>${esc(x)}</p><button type="button" class="btn" data-pay="${needsAsk(e)?"allow":"retry"}">${needsAsk(e)?"Allow and load":"Try again"}</button></div>`;
+}
+const payLoading=()=>problems.pay?"":`<p class="note">Reading the payout sheet.</p>`;
+const paidCell=(mo,r)=>payWait(mo)?`<span class="note">Pending</span>`:!r.eligible?`<span class="note">—</span>`:r.paid?"✓ Paid":"Not paid";
+function payMemberPanel(m){
+  if(!pay)return `<div class="panel"><h2>Payouts</h2>${payNotice()}${payLoading()}</div>`;
+  const L=payRowsFor(m).filter(x=>x.r).reverse();
+  const due=x=>!payWait(x.mo)&&x.r.gil>0&&!x.r.paid;
+  const amount=(n,red)=>red?`<span class="due">${gil(n)}<span class="sr"> not paid</span></span>`:`<span>${gil(n)}</span>`;
+  const years=[...new Set(L.map(x=>Math.floor(x.mo.key/12)))];
+  const body=years.map((y,i)=>{
+    const R=L.filter(x=>Math.floor(x.mo.key/12)===y);
+    return fold(m,"p"+y,i===0,y,amount(sum(R,x=>x.r.gil),R.some(due)),R.map(x=>`<div class="line"><span>${LONG[x.mo.key%12]}</span>${payWait(x.mo)?`<span class="note">Pending</span>`:amount(x.r.gil,due(x))}</div>`).join(""));
+  }).join("");
+  return `<div class="panel pays"><h2>Payouts</h2>${payNotice()}${L.length?`<div class="line total"><span>Total</span><span>${gil(sum(L,x=>x.r.gil))}</span></div>${body}${L.some(due)?`<p class="note">Red means not yet paid.</p>`:""}`:`<p class="note">No payout rows for this member.</p>`}</div>`;
+}
+const payName=name=>{const m=payMember(name);return m?`<a href="#m-${esc(slug(m.name))}">${esc(name)}</a>`:esc(name)};
+function paySelected(){
+  if(paySel==="all"||pay.months.some(m=>m.title===paySel))return paySel;
+  const filled=pay.months.filter(m=>!payWait(m));
+  return (filled.length?filled:pay.months).slice(-1)[0].title;
+}
+const shown=v=>String(v).trim()?esc(v):"—";
+function payStrip(mo){
+  const items=[["Min DKP %",shown(mo.minPct)],["Max DKP",shown(mo.maxDkp)],["Cutoff DKP",shown(mo.cutoff)],["Eligible DKP",shown(mo.eligibleDkp)],["Gil per DKP",payWait(mo)?"Pending":gil(mo.rate)]];
+  return `<div class="paystrip">${items.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>`;
+}
+function paySummary(){
+  const done=pay.months.filter(m=>!payWait(m)),waiting=pay.months.filter(payWait);
+  const given=done.reduce((n,m)=>n+m.given,0),pot=done.reduce((n,m)=>n+m.pot,0),diff=given-pot;
+  const diffText=diff>0?`<span style="color:var(--bad)">${gil(diff)} over</span>`:diff<0?`${gil(-diff)} under`:gil(0);
+  const card=(k,n,d)=>`<div class="kpi"><div class="k">${k}</div><div class="n">${n}</div><div class="d">${d}</div></div>`;
+  const lines=[["Monthly gil pot",m=>payWait(m)?"Pending":gil(m.pot),gil(pot)],["Min DKP % required",m=>shown(m.minPct)],["Max available DKP",m=>shown(m.maxDkp)],["Cutoff DKP required",m=>shown(m.cutoff)],["Total eligible DKP",m=>shown(m.eligibleDkp)],["Eligible members (sheet total)",m=>shown(m.sheetCount)],["Gil rate per DKP",m=>payWait(m)?"Pending":gil(m.rate)],["Total gil distributed",m=>payWait(m)?"Pending":gil(m.given),gil(given)]];
+  return `<div class="kpis">${card("Total gil distributed",gil(given),`${done.length} month${done.length===1?"":"s"} with a pot`)}${card("Total gil pots",gil(pot),waiting.length?esc(waiting.map(m=>m.title).join(", "))+" not entered yet":"All months entered")}${card("Difference",diffText,"Distributed minus pots")}</div>
+  <div class="panel"><h2>Monthly calculations</h2><div class="tbl"><table><thead><tr><th>Calculation</th>${pay.months.map(m=>`<th class="r">${esc(m.title)}</th>`).join("")}<th class="r">Total</th></tr></thead><tbody>${lines.map(([label,value,total])=>`<tr><td>${label}</td>${pay.months.map(m=>`<td class="r">${value(m)}</td>`).join("")}<td class="r">${total?`<b>${total}</b>`:""}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function payBody(){
+  const q=payQuery.trim().toLowerCase(),hit=n=>n.toLowerCase().includes(q),sel=paySelected();
+  const none=n=>`<tr><td colspan="${n}" class="note">No members match that search.</td></tr>`;
+  if(sel==="all"){
+    const people=new Map();
+    pay.months.forEach(mo=>mo.rows.forEach(r=>{
+      const m=payMember(r.name),name=m?m.name:r.name,k=name.toLowerCase();
+      const p=people.get(k)||{name,by:{},total:0};people.set(k,p);
+      p.by[mo.title]=(p.by[mo.title]||0)+r.gil;p.total+=r.gil;
+    }));
+    const L=[...people.values()].filter(p=>hit(p.name)).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+    return paySummary()+`<div class="panel"><h2>All months</h2><div class="tbl"><table class="payall"><thead><tr><th>Member</th><th class="r">Total</th>${pay.months.map(m=>`<th class="r">${esc(m.title)}</th>`).join("")}</tr></thead><tbody>${L.map(p=>`<tr><td>${payName(p.name)}</td><td class="r"><b>${gil(p.total)}</b></td>${pay.months.map(m=>`<td class="r">${payWait(m)?`<span class="note">Pending</span>`:p.by[m.title]===undefined?"—":gil(p.by[m.title])}</td>`).join("")}</tr>`).join("")||none(pay.months.length+2)}</tbody></table></div></div>`;
+  }
+  const mo=pay.months.find(m=>m.title===sel),wait=payWait(mo);
+  const L=mo.rows.filter(r=>hit(r.name)).sort((a,b)=>b.gil-a.gil||b.dkp-a.dkp||a.name.localeCompare(b.name));
+  return `<div class="kpis">${kpi("Monthly gil pot",wait?"Pending":gil(mo.pot),mo.title)}${kpi("Gil distributed",wait?"Pending":gil(mo.given),wait?"No pot entered yet":mo.title)}${kpi("Eligible members",mo.eligible,`of ${mo.rows.length} listed`)}</div>
+  ${payStrip(mo)}
+  <div class="panel"><h2>${esc(mo.title)}</h2><div class="tbl"><table><thead><tr><th>Member</th><th class="r">DKP</th><th>Eligibility</th><th class="r">Share</th><th class="r">Gil payout</th><th>Paid</th></tr></thead><tbody>${L.map(r=>`<tr><td>${payName(r.name)}</td><td class="r">${f2(r.dkp)}</td><td>${r.eligible?"Eligible":"Ineligible"}</td><td class="r">${esc(r.share)}</td><td class="r">${wait?`<span class="note">Pending</span>`:gil(r.gil)}</td><td>${paidCell(mo,r)}</td></tr>`).join("")||none(6)}</tbody></table></div></div>`;
+}
+function payView(){
+  const open=`<a href="https://docs.google.com/spreadsheets/d/${PAY_ID}/edit" target="_blank" rel="noopener">Open the payout sheet</a>`;
+  const head=`<div class="row"><h1 style="margin-right:auto">Payouts</h1>${open}</div>${payNotice()}`;
+  if(!pay)return head+payLoading();
+  const sel=paySelected();
+  return `${head}<div class="row"><label class="note" for="paysel">Month</label><select id="paysel">${pay.months.slice().reverse().map(m=>`<option value="${esc(m.title)}"${m.title===sel?" selected":""}>${esc(m.title)}</option>`).join("")}<option value="all"${sel==="all"?" selected":""}>All months</option></select><input id="payq" type="search" placeholder="Search members" aria-label="Search members" value="${esc(payQuery)}"></div><div id="paybody" class="col">${payBody()}</div>`;
+}
+
+/* Loading: the sheet's tab list first, then one read per month tab, so new months show up by themselves. */
+const payVisible=()=>["payouts","member"].includes(view().v);
+const unwrap=result=>{let p=result.payload;if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){}}return p};
+function buildPay(){
+  const got=payTitles.filter(t=>payRaw[t]);
+  let months=[];
+  try{months=got.map(t=>parsePay(t,payRaw[t])).sort((a,b)=>a.key-b.key)}catch(e){problems.pay={code:"tool_error",message:e.message}}
+  pay=months.length&&got.length===payTitles.length?{months}:pay;
+  if(payVisible())redraw();
+}
+function failPay(e){
+  if(DENIED.includes(e.code)){pay=null;payRaw={}}
+  problems.pay=e;
+  if(payVisible())redraw();
+}
+function takeMonth(title,result){
+  const p=unwrap(result);
+  if(!p||!Array.isArray(p.values)){failPay({code:"tool_error",message:"The "+title+" payout tab returned no rows."});return}
+  payRaw[title]=p.values;delete problems.pay;buildPay();
+}
+function payTabs(result){
+  const p=unwrap(result),sheets=p&&(p.sheets||(p.content&&p.content.sheets));
+  const titles=(sheets||[]).map(x=>x.properties.title).filter(t=>payKey(t)!==null);
+  if(!titles.length){failPay({code:"tool_error",message:"No month tabs were found in the payout sheet."});return []}
+  payTitles=titles;return titles;
+}
+function takeMeta(result){
+  payTabs(result).forEach(t=>{
+    if(payWatched.has(t))return;
+    payWatched.add(t);
+    stops.push(mcp.watchTool(SERVER,TOOL,payArgs(t),ev=>ev.type==="data"?takeMonth(t,ev.result):failPay(ev.error),{refetchInterval:300000}));
+  });
+}
+async function askPay(){
+  try{for(const t of payTabs(await mcp.callTool(SERVER,META_TOOL,PAY_META)))takeMonth(t,await mcp.callTool(SERVER,TOOL,payArgs(t)))}catch(e){failPay(e)}
+}
+const LONG=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const folds=new Map();
+function fold(m,key,first,label,value,inner){
+  const id=slug(m.name)+"|"+key,open=folds.has(id)?folds.get(id):first;
+  return `<details class="fold" data-fold="${esc(id)}"${open?" open":""}><summary><span class="label">${label}</span>${value}</summary>${inner}</details>`;
+}
+function eventHistory(m){
+  const all=data.events.map((e,k)=>({e,v:m.scores[k]}));
+  const keys=[...new Set(all.map(x=>x.e.key))].sort((a,b)=>b-a);
+  return keys.map((key,i)=>{
+    const R=all.filter(x=>x.e.key===key).reverse();
+    return fold(m,"e"+key,i===0,`${LONG[key%12]} ${Math.floor(key/12)}`,`<span>${f2(r2(sum(R,x=>x.v>0?x.v:0)))} DKP</span>`,R.map(({e,v})=>`<div class="line"><span>${esc(e.label)} ${eventLink(e,e.name)}</span>${v>0?`<span>${f2(v)}</span>`:`<span class="note">Missed</span>`}</div>`).join(""));
+  }).join("")||`<p class="note">No events yet.</p>`;
+}
+function spentHistory(m,list){
+  if(!list.length)return `<p class="note">No points spent on record.</p>`;
+  const rows=list.map(x=>{
+    const d=String(x.date).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/),mo=d?+d[1]-1:-1;
+    return {x,key:mo>=0&&mo<12?+d[3]*12+mo:-1,day:d?+d[2]:0};
+  }).sort((a,b)=>b.key-a.key||b.day-a.day);
+  return [...new Set(rows.map(r=>r.key))].map((key,i)=>{
+    const R=rows.filter(r=>r.key===key);
+    return fold(m,"s"+key,i===0,key<0?"No date":`${LONG[key%12]} ${Math.floor(key/12)}`,`<span>${f2(sum(R,r=>r.x.cost))} DKP</span>`,R.map(({x,day})=>{
+      const ev=eventsFor(data.events,x.date,x.item),label=key<0?x.date:`${MONTHS[key%12]} ${day}`;
+      const date=ev.length===1?eventLink(ev[0],label):ev.length?`${esc(label)} (${ev.map(e=>eventLink(e,e.name)).join(", ")})`:esc(label);
+      return `<div class="line"><span>${date} ${esc(x.item)}</span><span>${f2(x.cost)}</span></div>`;
+    }).join(""));
+  }).join("");
+}
+/* Gear checklist standard: groups, and the sets inside each group, are listed alphabetically. */
+const byLabel=(a,b)=>a.label.localeCompare(b.label);
+function gearGroup(m){
+  const items=m.gear.flatMap(g=>g.items);
+  return fold(m,"gLimbus",true,"Limbus",`<span class="count">${items.filter(i=>i.on).length} of ${items.length}</span>`,m.gear.map(g=>({...g,label:(g.set==="Nash"?"Nashira":g.set)+" Set"})).sort(byLabel).map(g=>`<div class="gear"><b>${g.label}</b>${g.items.map(i=>`<span class="chip${i.on?" on":""}">${i.on?"✓":"–"} ${i.part}</span>`).join("")}</div>`).join("")).replace('class="fold"','class="fold group"');
+}
 function member(who){
   const M=data.members,m=M.find(x=>slug(x.name)===who),c=data.curKey;
   if(!m)return `<div class="panel"><p>That member is not on the Members tab.</p><a href="#standings">Back to standings</a></div>`;
@@ -503,18 +770,19 @@ function member(who){
   return `<div class="row"><a href="#standings" style="margin-right:auto">← Back to standings</a><label class="note" for="who">Member</label><select id="who">${M.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${esc(slug(x.name))}" ${x===m?"selected":""}>${esc(x.name)}</option>`).join("")}</select></div>
   <div class="row"><div class="avatar" aria-hidden="true">${esc(m.name.slice(0,2).toUpperCase())}</div><div><h1>${esc(m.name)}</h1><div class="note">${m.join?`Joined ${esc(m.join)} · `:""}${m.att} of ${data.events.length} events attended</div></div></div>
   <div class="kpis">${kpi("Available DKP",f2(m.avail),`Ready to spend, rank ${rank("avail")} of ${M.length}`)}${kpi("Current Month Total",f2(m.cur),`${monthName(c)}, rank ${rank("cur")} of ${M.length}`)}${kpi("Last Month Total",f2(m.last),`${monthName(c-1)}, rank ${rank("last")} of ${M.length}`)}${kpi("Lifetime DKP",f2(m.life),`Rank ${rank("life")} of ${M.length}`)}${kpi("Attendance",data.events.length?Math.round(m.att/data.events.length*100)+"%":"—",`${m.att} of ${data.events.length} events`)}</div>
-  <div class="panel"><h2>DKP by month</h2>${legend(m.name,"Average of all members")}<div class="cols">${mv.map(x=>`<div class="grp" style="min-width:90px" ${tipAttr(`${monthName(x.k)}\n${m.name}: ${f2(x.me)}\nAverage: ${f2(x.avg)}`)}><span class="t">${x.me.toFixed(1)} / ${x.avg.toFixed(1)}</span><div class="pl"><span style="height:${x.me/mm*100}%;background:var(--s1)"></span><span style="height:${x.avg/mm*100}%;background:var(--s2)"></span></div><span class="x">${esc(monthName(x.k))}</span></div>`).join("")}</div></div>
-  <div class="panel"><h2>DKP per event</h2><div class="cols">${data.events.map((e,k)=>{const v=m.scores[k];return `<a class="grp" href="#e-${esc(e.id)}" style="min-width:18px" ${tipAttr(`${e.label}: ${e.name}\n${v>0?f2(v)+" DKP":"Missed"}${e.max?`\nMax ${f2(e.max)}`:""}\nSelect to open`)}><div class="pl">${v>0?`<span style="height:${v/me*100}%;background:var(--s1)"></span>`:`<span class="miss"></span>`}</div><span class="x">${k===0||data.events[k-1].m!==e.m?MONTHS[e.m]:"&nbsp;"}</span></a>`}).join("")}</div><p class="note">Every event, oldest to newest. A short gray mark is a missed event. Select a column to open the event.</p></div>
-  <div class="two"><div class="panel"><h2>Event history</h2><div class="tbl"><table><thead><tr><th>Date</th><th>Event</th><th class="r">DKP</th></tr></thead><tbody>${data.events.map((e,k)=>`<tr data-e="${esc(e.id)}"><td>${esc(e.label)}</td><td>${eventLink(e,e.name)}</td><td class="r">${m.scores[k]>0?f2(m.scores[k]):`<span class="note">Missed</span>`}</td></tr>`).reverse().join("")}</tbody></table></div></div>
-  <div class="col"><div class="panel"><h2>Gear checklist</h2>${m.gear.map(g=>`<div class="gear"><b>${g.set}</b>${g.items.map(i=>`<span class="chip${i.on?" on":""}">${i.on?"✓":"–"} ${i.part}</span>`).join("")}</div>`).join("")}<p class="note">A check mark means the box is ticked in the sheet.</p></div>
-  <div class="panel"><h2>Points spent${loot.length?`: ${f2(sum(loot,s=>s.cost))}`:""}</h2>${problems.spent?`<p class="note">The Points Spent tab could not be read.</p>`:spentTable(loot,true)}</div></div></div>`;
+  <div class="two">${payMemberPanel(m)}
+  <div class="panel"><h2>Gear checklist</h2>${gearGroup(m)}<p class="note">A check mark means the box is ticked in the sheet.</p></div></div>
+  <div class="two"><div class="panel"><h2>Event history</h2>${eventHistory(m)}</div>
+  <div class="col"><div class="panel"><h2>Points spent${loot.length?`: ${f2(sum(loot,x=>x.cost))} DKP`:""}</h2>${problems.spent?`<p class="note">The Points Spent tab could not be read.</p>`:spentHistory(m,loot)}</div>
+  <div class="panel"><h2>DKP by month</h2>${legend(m.name,"Average of all members")}<div class="cols">${mv.map(x=>`<div class="grp" style="min-width:64px" ${tipAttr(`${monthName(x.k)}\n${m.name}: ${f2(x.me)}\nAverage: ${f2(x.avg)}`)}><span class="t">${x.me.toFixed(1)} / ${x.avg.toFixed(1)}</span><div class="pl"><span style="height:${x.me/mm*100}%;background:var(--s1)"></span><span style="height:${x.avg/mm*100}%;background:var(--s2)"></span></div><span class="x">${esc(monthName(x.k))}</span></div>`).join("")}</div></div>
+  <div class="panel"><h2>DKP per event</h2><div class="cols fit">${data.events.map((e,k)=>{const v=m.scores[k];return `<a class="grp" href="#e-${esc(e.id)}" ${tipAttr(`${e.label}: ${e.name}\n${v>0?f2(v)+" DKP":"Missed"}${e.max?`\nMax ${f2(e.max)}`:""}\nSelect to open`)}><div class="pl">${v>0?`<span style="height:${v/me*100}%;background:var(--s1)"></span>`:`<span class="miss"></span>`}</div><span class="x">${k===0||data.events[k-1].m!==e.m?MONTHS[e.m]:"&nbsp;"}</span></a>`}).join("")}</div><p class="note">Every event, oldest to newest. A short gray mark is a missed event. Select a column to open the event.</p></div></div></div>`;
 }
 const WIKI="https://horizonffxi.wiki/Category:HENM";
 function minCards(){
   const plain=t=>t.toLowerCase().replace(/’/g,"'");
   const q=plain(minQuery.trim()),has=t=>plain(t).includes(q);
   const block=g=>{
-    const name=g.family?`${g.family} · ${g.title}`:g.title;
+    const name=g.family?[g.family,g.cluster,g.title].filter(Boolean).join(" · "):g.title;
     const rows=has(name)?g.rows:g.rows.filter(r=>[r.item,r.sub,r.cost].some(has));
     if(q&&!rows.length&&!has(name)&&!g.notes.some(has))return "";
     return `${rows.length?`<table><thead><tr><th>Item</th><th class="r">Min points</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.item)}${r.sub?`<span class="sub">${esc(r.sub)}</span>`:""}</td><td class="r">${!r.cost?`<span class="note">Not listed</span>`:r.cost==="--"?`<span class="note">--</span>`:esc(r.cost)}</td></tr>`).join("")}</tbody></table>`:""}${g.notes.map(n=>`<p class="note">${esc(n)}</p>`).join("")}`;
@@ -527,8 +795,48 @@ function minCards(){
     const source=pages.length?`<p class="note">Drop lists copied from the HorizonXI wiki (${pages.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(", ")}) on Dec 14, 2026. -- means the document sets no minimum.</p>`:"";
     return `<div class="panel span"><h2>${name}</h2>${own}${subs?`<div class="subs">${subs}</div>`:""}${source}</div>`;
   };
+  const val=c=>!c||c==="--"?`<span class="note">--</span>`:esc(c);
+  /* With a search, only the matching items are filled in. */
+  const zoneHtml=g=>{
+    const all=has("dynamis "+g.cluster+" "+g.title),hit=r=>all||[r.item,r.job,r.set||"",r.cost].some(has);
+    const rows=g.rows.filter(hit);
+    if(!rows.length)return "";
+    const lord=rows.filter(r=>r.kind==="lord"),hydra=rows.filter(r=>r.kind==="hydra"),gear=rows.filter(r=>r.kind!=="lord"&&r.kind!=="hydra");
+    let out="";
+    if(lord.length)out+=`<h3>Dynamis Lord</h3><table><thead><tr><th>Item</th><th class="r">Min points</th></tr></thead><tbody>${lord.map(r=>`<tr><td>${esc(r.item)}</td><td class="r">${val(r.cost)}</td></tr>`).join("")}</tbody></table>${g.notes.map(n=>`<p class="note">${esc(n)}</p>`).join("")}`;
+    if(hydra.length){
+      const sets=DYN[g.title].hydra;
+      out+=`<h3>Hydra armor</h3><div class="dynwrap"><table class="dyn"><thead><tr><th>Slot</th>${sets.map(x=>`<th><span class="setname">${x[0]}</span>${x[1]}</th><th class="m">Min</th>`).join("")}</tr></thead><tbody>${SLOTS.map((sl,i)=>{
+        const c=sets.map(x=>hydra.find(r=>r.set===x[0]&&r.slot===i));
+        return c.some(Boolean)?`<tr class="end"><th scope="row" class="slot">${sl}</th>${c.map(r=>r?`<td>${esc(r.item)}</td><td class="m">${val(r.cost)}</td>`:"<td></td><td></td>").join("")}</tr>`:"";
+      }).join("")}</tbody></table></div>`;
+    }
+    if(gear.length){
+      const kinds=DYN_KINDS.filter(([k])=>DYN[g.title][k]);
+      const body=JOBS.map(([job])=>{
+        const cols=kinds.map(([k])=>gear.filter(r=>r.job===job&&r.kind===k)),n=Math.max(...cols.map(c=>c.length));
+        return Array.from({length:n},(_,i)=>`<tr${i===n-1?' class="end"':""}>${i?"":`<th scope="rowgroup" class="job" rowspan="${n}">${job}</th>`}${cols.map(c=>c[i]?`<td>${esc(c[i].item)}</td><td class="m">${val(c[i].cost)}</td>`:`<td>${i||q?"":"—"}</td><td></td>`).join("")}</tr>`).join("");
+      }).join("");
+      out+=`${lord.length||hydra.length?"<h3>Relic armor</h3>":""}<div class="dynwrap"><table class="dyn"><thead><tr><th class="job">Job</th>${kinds.map(k=>`<th>${k[1]}</th><th class="m">Min</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
+    }
+    return out;
+  };
+  const dynamis=()=>{
+    const all=mins.groups.filter(g=>g.family==="Dynamis");
+    const body=DYNAMIS.map(([cluster])=>{
+      const L=all.filter(g=>g.cluster===cluster);
+      /* While searching, every zone with a match is shown; otherwise only the zone whose button is pressed. */
+      if(q){
+        const found=L.map(g=>({g,html:zoneHtml(g)})).filter(x=>x.html);
+        return found.length?`<h4 class="cluster">${cluster}</h4>${found.map(x=>`<section class="zone"><h3 class="zonename">${esc(x.g.title)}</h3>${x.html}</section>`).join("")}`:"";
+      }
+      const open=L.find(g=>g.title===dynOpen[cluster]);
+      return `<h4 class="cluster">${cluster}</h4><div class="zbtns" role="group" aria-label="${cluster} zones">${L.map(g=>`<button type="button" data-zone="${esc(g.title)}" data-cluster="${cluster}" aria-pressed="${g===open}">${esc(g.title)}</button>`).join("")}</div>${open?`<section class="zone">${zoneHtml(open)}</section>`:""}`;
+    }).join("");
+    return body?`<div class="panel span"><h2>Dynamis</h2>${body}<p class="note">Drop lists copied from the HorizonXI wiki zone pages (${DYNAMIS.flatMap(d=>d[1]).map(z=>`<a href="https://horizonffxi.wiki/Dynamis_-_${encodeURIComponent(z.replace(/ /g,"_"))}" target="_blank" rel="noopener">${z}</a>`).join(", ")}) on Dec 29, 2026. -- means the document sets no minimum.</p></div>`:"";
+  };
   const rest=mins.groups.filter(g=>!g.family).map(g=>{const h=block(g);return h?`<div class="panel"><h2>${esc(g.title)}</h2>${h}</div>`:""}).join("");
-  return ["Limbus","Sea","HENMs"].map(family).join("")+rest+family("Sky")||`<p class="note">${q?"No item matches that search.":"No items were found in the document."}</p>`;
+  return ["Limbus","Sea","HENMs"].map(family).join("")+dynamis()+rest+family("Sky")||`<p class="note">${q?"No item matches that search.":"No items were found in the document."}</p>`;
 }
 function minView(){
   const open=`<a href="https://docs.google.com/document/d/${DOC}/edit" target="_blank" rel="noopener">Open the document</a>`;
@@ -684,7 +992,7 @@ function render(){
   document.querySelectorAll("#tabs a").forEach(a=>a.toggleAttribute("aria-current",false));
   const tab=document.querySelector(`#tabs a[data-v="${s.v==="member"?"standings":s.v==="event"?"events":s.v}"]`);if(tab)tab.setAttribute("aria-current","page");
   $("tip").hidden=true;
-  $("view").innerHTML=s.v==="popsample"?sampleView():s.v==="pop"?popView():s.v==="min"?minView():!data?"":s.v==="event"?eventView(s.id):s.v==="member"?member(s.who):s.v==="trends"?trends():s.v==="events"?eventsView():s.v==="spent"?spentView():standings();
+  $("view").innerHTML=s.v==="popsample"?sampleView():s.v==="pop"?popView():s.v==="payouts"?payView():s.v==="min"?minView():!data?"":s.v==="event"?eventView(s.id):s.v==="member"?member(s.who):s.v==="trends"?trends():s.v==="events"?eventsView():s.v==="spent"?spentView():standings();
 }
 
 function banner(title,text,isErr,action){
@@ -697,7 +1005,7 @@ const needsAsk=e=>e.code==="approval_required"||e.code==="consent_required";
 function whyFailed(e,what){
   const c=e&&e.code,m=((e&&e.message)||"").slice(0,200);
   if(c==="file")return ["This page was opened as a file and has no relay address","Google only sends data to pages that have a web address. Ask whoever shared this page for the version that includes the relay link, or put the page on a web host."];
-  if(c==="private"||c==="unreachable")return ["Could not load "+what+" from Google","Check the internet connection. If that is fine, the owner may have turned off link sharing (the sheet and the document must both be set to \"Anyone with the link can view\"), or the relay link may have been switched off."+(m?" ("+m+")":"")];
+  if(c==="private"||c==="unreachable")return ["Could not load "+what+" from Google","Check the internet connection. If that is fine, the owner may have turned off link sharing (both sheets and the document must be set to \"Anyone with the link can view\"), or the relay link may have been switched off."+(m?" ("+m+")":"")];
   return ["Google could not return "+what,m||"Select Try again."];
 }
 const explainDoc=e=>whyFailed(e,"the Min Point Values document");
@@ -707,7 +1015,7 @@ function redraw(){
   const y=[...document.querySelectorAll(".tbl")].map(x=>x.scrollTop);
   render();
   document.querySelectorAll(".tbl").forEach((x,i)=>x.scrollTop=y[i]||0);
-  if((f==="q"||f==="mq"||f==="tq"||f==="pq"||f==="pqs")&&$(f)){const x=$(f);x.focus();x.setSelectionRange(x.value.length,x.value.length)}
+  if((f==="payq"||f==="q"||f==="mq"||f==="tq"||f==="pq"||f==="pqs")&&$(f)){const x=$(f);x.focus();x.setSelectionRange(x.value.length,x.value.length)}
 }
 function takeDoc(result){
   let p=result.payload;if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){}}
@@ -768,9 +1076,11 @@ async function askOnce(){
 }
 async function load(){
   if(!mcp)return;
-  stops.forEach(s=>s());stops=[];
+  stops.forEach(s=>s());stops=[];payWatched=new Set();
   try{await mcp.invalidate(SERVER,TOOL)}catch(e){}
+  try{await mcp.invalidate(SERVER,META_TOOL)}catch(e){}
   try{await mcp.invalidate(DOCS,DOC_TOOL)}catch(e){}
+  stops.push(mcp.watchTool(SERVER,META_TOOL,PAY_META,ev=>ev.type==="data"?takeMeta(ev.result):failPay(ev.error),{refetchInterval:300000}));
   stops.push(mcp.watchTool(DOCS,DOC_TOOL,{documentId:DOC},ev=>ev.type==="data"?takeDoc(ev.result):failDoc(ev.error),{refetchInterval:300000}));
   stops.push(mcp.watchTool(SERVER,TOOL,{spreadsheetId:ID,range:POP_RANGE},ev=>ev.type==="data"?takePop(ev.result):failPop(ev.error),{refetchInterval:300000}));
   for(const key in RANGES){
@@ -778,6 +1088,7 @@ async function load(){
   }
 }
 
+$("view").addEventListener("toggle",e=>{const id=e.target.dataset&&e.target.dataset.fold;if(id&&e.target.isConnected)folds.set(id,e.target.open)},true);
 /* ---- Loader: reads the shared Google Sheet and Doc directly (no API key, no claude.ai connectors). ---- */
 const REFRESH_MS=300000;
 /* Optional relay: the web address of the Apps Script from dkp-relay.gs. When it is set, the page reads Google through
@@ -831,10 +1142,27 @@ async function grab(url){
   if(!r.ok)throw {code:"private",message:"Google answered with status "+r.status+"."};
   return r.text();
 }
+/* Payout sheet: its month tabs (name and gid) are read from the sheet's public web view. */
+let payGids={};
+async function sheetTabs(a){
+  let list;
+  if(RELAY_URL){
+    const b=await relayBundle();
+    if(!Array.isArray(b.payTabs))throw {code:"private",message:"The relay is an older version without payouts. Update it with the new dkp-relay.gs."};
+    list=b.payTabs;
+  }else{
+    const html=await grab("https://docs.google.com/spreadsheets/d/"+a.spreadsheetId+"/htmlview");
+    list=[...html.matchAll(/items\.push\(\{name:\s*"((?:[^"\\]|\\.)*)"[\s\S]*?gid:\s*"(\d+)"/g)].map(m=>({title:m[1].replace(/\\x([0-9a-f]{2})/gi,(x,h)=>String.fromCharCode(parseInt(h,16))).replace(/\\(.)/g,"$1"),gid:m[2]}));
+  }
+  if(!list.length)throw {code:"private",message:"Google did not list the payout sheet's tabs."};
+  payGids=Object.fromEntries(list.map(t=>[t.title,t.gid]));
+  return {sheets:list.map(t=>({properties:{title:t.title,sheetId:+t.gid}}))};
+}
 async function sheetValues(a){
   const tab=a.range.split("!")[0].replace(/^'|'$/g,"");
-  if(!(tab in GIDS))throw {code:"tool_error",message:"Unknown tab "+tab+"."};
-  const text=RELAY_URL?(await relayBundle()).sheets[tab]:await grab("https://docs.google.com/spreadsheets/d/"+a.spreadsheetId+"/export?format=csv&gid="+GIDS[tab]);
+  const isPay=a.spreadsheetId===PAY_ID,gids=isPay?payGids:GIDS;
+  if(!(tab in gids))throw {code:"tool_error",message:"Unknown tab "+tab+"."};
+  const text=RELAY_URL?((await relayBundle())[isPay?"pay":"sheets"]||{})[tab]:await grab("https://docs.google.com/spreadsheets/d/"+a.spreadsheetId+"/export?format=csv&gid="+gids[tab]);
   if(typeof text!=="string")throw {code:"private",message:"The relay sent no data for "+tab+"."};
   if(/^\s*<(!doctype|html)/i.test(text))throw {code:"private",message:"Google returned a web page instead of the sheet."};
   const [cols,rows]=rangeSize(a.range.split("!")[1]||"");
@@ -881,7 +1209,7 @@ async function docPayload(a){
 }
 const googleLoader={
   async callTool(server,tool,args){
-    const payload=tool==="get_values"?await sheetValues(args):await docPayload(args);
+    const payload=tool==="get_values"?await sheetValues(args):tool==="get_spreadsheet"?await sheetTabs(args):await docPayload(args);
     return {payload,cache:{storedAt:Date.now()}};
   },
   async invalidate(){},
@@ -898,10 +1226,20 @@ const googleLoader={
 };
 
 $("view").addEventListener("click",e=>{
+  const z=e.target.closest("button[data-zone]");
+  if(z){
+    const {zone,cluster}=z.dataset;
+    dynOpen[cluster]=dynOpen[cluster]===zone?"":zone;
+    $("cards").innerHTML=minCards();
+    [...$("cards").querySelectorAll("button[data-zone]")].find(b=>b.dataset.zone===zone).focus();
+    return;
+  }
   const d=e.target.closest("[data-doc]");
   if(d){if(d.dataset.doc==="allow")askDoc();else load();return}
   const pp=e.target.closest("[data-pop]");
   if(pp){if(pp.dataset.pop==="allow")askPop();else load();return}
+  const py=e.target.closest("[data-pay]");
+  if(py){if(py.dataset.pay==="allow")askPay();else load();return}
   const s=e.target.closest("[data-sort]");
   if(s){const k=s.dataset.sort;sort={k,dir:sort.k===k?-sort.dir:(k==="name"||k==="no"?1:-1)};render();return}
   const pg=e.target.closest("[data-page]");
@@ -914,6 +1252,7 @@ $("view").addEventListener("click",e=>{
 $("view").addEventListener("input",e=>{if(e.target.id==="mq"){minQuery=e.target.value;$("cards").innerHTML=minCards()}});
 $("view").addEventListener("input",e=>{
   if(e.target.id==="q"){query=e.target.value;$("rows").innerHTML=standingsRows();$("skpis").innerHTML=standingsKpis()}
+  if(e.target.id==="payq"){payQuery=e.target.value;$("paybody").innerHTML=payBody()}
   if(e.target.id==="pq"){popQuery=e.target.value;$("pop").innerHTML=popBody()}
   if(e.target.id==="pqs"){popSampleQuery=e.target.value;$("pops").innerHTML=popBody(SAMPLE_POP,SAMPLE_GRIDS,popSampleQuery)}
   if(e.target.id==="tq"){trendQuery=e.target.value;page=0;$("tbody").innerHTML=trendBody()}
@@ -921,6 +1260,7 @@ $("view").addEventListener("input",e=>{
 $("view").addEventListener("change",e=>{
   if(e.target.id==="filter"){filter=e.target.value;page=0;$("tbody").innerHTML=trendBody()}
   if(e.target.id==="per"){per=+e.target.value;page=0;$("tbody").innerHTML=trendBody();$("per").focus()}
+  if(e.target.id==="paysel"){paySel=e.target.value;$("paybody").innerHTML=payBody()}
   if(e.target.id==="who")location.hash="m-"+e.target.value;
 });
 function showTip(el,x,y){
