@@ -69,6 +69,8 @@ h2{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--gold);font:7
 .zbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .zbtns button{font:600 14px var(--body);padding:7px 16px;min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);cursor:pointer}
 .zbtns button[aria-pressed=true]{background:var(--brand);border-color:var(--gold);color:#fff}
+.zbtns.cats{margin:10px 0}
+.zbtns.cats button{font-size:13px;padding:5px 14px;min-height:34px;border-radius:999px}
 .zone{margin:6px 0 4px}
 .zone h3{margin:14px 0 6px}
 .zone h3.zonename{font-size:16px}
@@ -350,7 +352,7 @@ const DYN={
   minus:"Warrior's Lorica,Warrior's Cuisses,Melee Cyclas,Melee Hose,Cleric's Bliaut,Cleric's Pantaloons,Sorcerer's Coat,Sorcerer's Tonban,Duelist's Tabard,Duelist's Tights,Assassin's Vest,Assassin's Culotte,Valor Surcoat,Valor Breeches,Abyss Cuirass,Abyss Flanchard,Monster Jackcoat,Monster Trousers,Bard's Justaucorps,Bard's Cannions,Scout's Jerkin,Scout's Braccae,Saotome Domaru,Saotome Haidate,Koga Chainmail,Koga Hakama,Wyrm Mail,Wyrm Brais,Summoner's Doublet,Summoner's Spats,Mirage Jubbah,Mirage Shalwar,Commodore Frac,Commodore Trews,Pantin Tobe,Pantin Churidars",
   acc:"",hydra:[["Mage Set","WHM BLM RDM BRD SMN","Beret,Doublet,Gloves,Brais,Gaiters"],["Melee/Tank Set","WAR PLD DRK","Salade,Haubert,Moufles,Brayettes,Sollerets"],["Fellow Set","Melee jobs","Tiara,Harness,Mittens,Tights,Spats"]]}};
 const SLOTS=["Head","Body","Hands","Legs","Feet"];
-const DYNAMIS=[["Cities",["Bastok","Jeuno","San d'Oria","Windurst"]],["Ice",["Beaucedine","Xarcabard"]],["Dreamlands",["Buburimu","Qufim","Tavnazia","Valkurm"]]];
+const DYNAMIS=[["Cities",["Bastok","Jeuno","San d'Oria","Windurst"]],["Ice",["Beaucedine","Xarcabard"]],["Dreamlands",["Buburimu","Qufim","Valkurm","Tavnazia"]]];
 const DYN_KINDS=[["relic","Relic",""],["minus","Relic -1"," -1"],["acc","Accessory",""]];
 /* One group per zone. An item takes the document's value if the document lists it; the document's
    Dynamis Lord drops move into Xarcabard. */
@@ -536,7 +538,7 @@ const slug=s=>s.replace(/[^A-Za-z0-9]+/g,"-");
 const monthName=k=>MONTHS[((k%12)+12)%12]+" "+Math.floor(k/12);
 const sum=(a,f)=>r2(a.reduce((s,x)=>s+f(x),0));
 const raw={},stored={},problems={};
-let pay=null,payRaw={},payTitles=[],payWatched=new Set(),paySel="",payQuery="",data=null,mins=null,pop=null,popQuery="",popSampleQuery="",minQuery="",dynOpen={},trendQuery="",page=0,per=15,cameFrom="",sort={k:"no",dir:1},query="",filter="all",mcp=null,stops=[];
+let pay=null,payRaw={},payTitles=[],payWatched=new Set(),paySel="",payQuery="",data=null,mins=null,pop=null,popQuery="",popSampleQuery="",minQuery="",dynOpen={},dynCat={},trendQuery="",page=0,per=15,cameFrom="",sort={k:"no",dir:1},query="",filter="all",mcp=null,stops=[];
 
 function view(){const h=location.hash.slice(1);return h.startsWith("e-")?{v:"event",id:h.slice(2)}:h.startsWith("m-")?{v:"member",who:h.slice(2)}:{v:["trends","events","spent","payouts","min","pop","popsample"].includes(h)?h:"standings"}}
 const kpi=(k,n,d)=>`<div class="kpi"><div class="k">${esc(k)}</div><div class="n">${esc(n)}</div><div class="d">${esc(d)}</div></div>`;
@@ -796,6 +798,13 @@ function minCards(){
     return `<div class="panel span"><h2>${name}</h2>${own}${subs?`<div class="subs">${subs}</div>`:""}${source}</div>`;
   };
   const val=c=>!c||c==="--"?`<span class="note">--</span>`:esc(c);
+  const hydraTable=(g,hydra)=>{
+      const sets=DYN[g.title].hydra;
+      return `<div class="dynwrap"><table class="dyn"><thead><tr><th>Slot</th>${sets.map(x=>`<th><span class="setname">${x[0]}</span>${x[1]}</th><th class="m">Min</th>`).join("")}</tr></thead><tbody>${SLOTS.map((sl,i)=>{
+        const c=sets.map(x=>hydra.find(r=>r.set===x[0]&&r.slot===i));
+        return c.some(Boolean)?`<tr class="end"><th scope="row" class="slot">${sl}</th>${c.map(r=>r?`<td>${esc(r.item)}</td><td class="m">${val(r.cost)}</td>`:"<td></td><td></td>").join("")}</tr>`:"";
+      }).join("")}</tbody></table></div>`;
+  };
   /* With a search, only the matching items are filled in. */
   const zoneHtml=g=>{
     const all=has("dynamis "+g.cluster+" "+g.title),hit=r=>all||[r.item,r.job,r.set||"",r.cost].some(has);
@@ -804,21 +813,18 @@ function minCards(){
     const lord=rows.filter(r=>r.kind==="lord"),hydra=rows.filter(r=>r.kind==="hydra"),gear=rows.filter(r=>r.kind!=="lord"&&r.kind!=="hydra");
     let out="";
     if(lord.length)out+=`<h3>Dynamis Lord</h3><table><thead><tr><th>Item</th><th class="r">Min points</th></tr></thead><tbody>${lord.map(r=>`<tr><td>${esc(r.item)}</td><td class="r">${val(r.cost)}</td></tr>`).join("")}</tbody></table>${g.notes.map(n=>`<p class="note">${esc(n)}</p>`).join("")}`;
-    if(hydra.length){
-      const sets=DYN[g.title].hydra;
-      out+=`<h3>Hydra armor</h3><div class="dynwrap"><table class="dyn"><thead><tr><th>Slot</th>${sets.map(x=>`<th><span class="setname">${x[0]}</span>${x[1]}</th><th class="m">Min</th>`).join("")}</tr></thead><tbody>${SLOTS.map((sl,i)=>{
-        const c=sets.map(x=>hydra.find(r=>r.set===x[0]&&r.slot===i));
-        return c.some(Boolean)?`<tr class="end"><th scope="row" class="slot">${sl}</th>${c.map(r=>r?`<td>${esc(r.item)}</td><td class="m">${val(r.cost)}</td>`:"<td></td><td></td>").join("")}</tr>`:"";
-      }).join("")}</tbody></table></div>`;
-    }
-    if(gear.length){
-      const kinds=DYN_KINDS.filter(([k])=>DYN[g.title][k]);
-      const body=JOBS.map(([job])=>{
-        const cols=kinds.map(([k])=>gear.filter(r=>r.job===job&&r.kind===k)),n=Math.max(...cols.map(c=>c.length));
-        return Array.from({length:n},(_,i)=>`<tr${i===n-1?' class="end"':""}>${i?"":`<th scope="rowgroup" class="job" rowspan="${n}">${job}</th>`}${cols.map(c=>c[i]?`<td>${esc(c[i].item)}</td><td class="m">${val(c[i].cost)}</td>`:`<td>${i||q?"":"—"}</td><td></td>`).join("")}</tr>`).join("");
-      }).join("");
-      out+=`${lord.length||hydra.length?"<h3>Relic armor</h3>":""}<div class="dynwrap"><table class="dyn"><thead><tr><th class="job">Job</th>${kinds.map(k=>`<th>${k[1]}</th><th class="m">Min</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
-    }
+    /* One sorted list per category (highest points first, then A to Z), picked with the category buttons.
+       A search shows every category that has a match. */
+    const kinds=DYN_KINDS.filter(([k])=>DYN[g.title][k]).map(([id,label])=>({id,label}));
+    if(DYN[g.title].hydra)kinds.push({id:"hydra",label:"Hydra"});
+    const pick=kinds.find(k=>k.id===dynCat[g.title])||kinds[0];
+    if(!q&&kinds.length>1)out+=`<div class="zbtns cats" role="group" aria-label="${esc(g.title)} categories">${kinds.map(k=>`<button type="button" data-cat="${k.id}" data-of="${esc(g.title)}" aria-pressed="${k===pick}">${k.label}</button>`).join("")}</div>`;
+    (q?kinds:[pick]).forEach(k=>{
+      const list=k.id==="hydra"?hydra:gear.filter(r=>r.kind===k.id).sort(byPoints);
+      if(!list.length)return;
+      if(kinds.length>1?q:lord.length)out+=`<h3>${k.id==="relic"?"Relic armor":k.id==="hydra"?"Hydra armor":k.label}</h3>`;
+      out+=k.id==="hydra"?hydraTable(g,hydra):`<div class="dynwrap"><table class="dyn"><thead><tr><th class="job">Job</th><th>Item</th><th class="m">Min</th></tr></thead><tbody>${list.map(r=>`<tr class="end"><th scope="row" class="job">${r.job}</th><td>${esc(r.item)}</td><td class="m">${val(r.cost)}</td></tr>`).join("")}</tbody></table></div>`;
+    });
     return out;
   };
   const dynamis=()=>{
@@ -1226,6 +1232,14 @@ const googleLoader={
 };
 
 $("view").addEventListener("click",e=>{
+  const c=e.target.closest("button[data-cat]");
+  if(c){
+    const {cat,of}=c.dataset;
+    dynCat[of]=cat;
+    $("cards").innerHTML=minCards();
+    [...$("cards").querySelectorAll("button[data-cat]")].find(b=>b.dataset.cat===cat&&b.dataset.of===of).focus();
+    return;
+  }
   const z=e.target.closest("button[data-zone]");
   if(z){
     const {zone,cluster}=z.dataset;
