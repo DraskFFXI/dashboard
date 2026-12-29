@@ -644,10 +644,9 @@ function payMemberPanel(m){
   return `<div class="panel pays"><h2>Payouts</h2>${payNotice()}${L.length?`<div class="line total"><span>Total</span><span>${gil(sum(L,x=>x.r.gil))}</span></div>${body}${L.some(due)?`<p class="note">Red means not yet paid.</p>`:""}`:`<p class="note">No payout rows for this member.</p>`}</div>`;
 }
 const payName=name=>{const m=payMember(name);return m?`<a href="#m-${esc(slug(m.name))}">${esc(name)}</a>`:esc(name)};
+/* All months is the default; a picked month stays picked while it is still on the sheet. */
 function paySelected(){
-  if(paySel==="all"||pay.months.some(m=>m.title===paySel))return paySel;
-  const filled=pay.months.filter(m=>!payWait(m));
-  return (filled.length?filled:pay.months).slice(-1)[0].title;
+  return pay.months.some(m=>m.title===paySel)?paySel:"all";
 }
 const shown=v=>String(v).trim()?esc(v):"—";
 function payStrip(mo){
@@ -687,7 +686,7 @@ function payView(){
   const head=`<div class="row"><h1 style="margin-right:auto">Payouts</h1>${open}</div>${payNotice()}`;
   if(!pay)return head+payLoading();
   const sel=paySelected();
-  return `${head}<div class="row"><label class="note" for="paysel">Month</label><select id="paysel">${pay.months.slice().reverse().map(m=>`<option value="${esc(m.title)}"${m.title===sel?" selected":""}>${esc(m.title)}</option>`).join("")}<option value="all"${sel==="all"?" selected":""}>All months</option></select><input id="payq" type="search" placeholder="Search members" aria-label="Search members" value="${esc(payQuery)}"></div><div id="paybody" class="col">${payBody()}</div>`;
+  return `${head}<div class="row"><label class="note" for="paysel">Month</label><select id="paysel"><option value="all"${sel==="all"?" selected":""}>All months</option>${pay.months.slice().reverse().map(m=>`<option value="${esc(m.title)}"${m.title===sel?" selected":""}>${esc(m.title)}</option>`).join("")}</select><input id="payq" type="search" placeholder="Search members" aria-label="Search members" value="${esc(payQuery)}"></div><div id="paybody" class="col">${payBody()}</div>`;
 }
 
 /* Loading: the sheet's tab list first, then one read per month tab, so new months show up by themselves. */
