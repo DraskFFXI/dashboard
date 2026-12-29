@@ -56,6 +56,7 @@ h2{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--gold);font:7
 .line.total{font-weight:700}
 .pays .line.total{align-items:baseline;font-size:22px;border-bottom-width:2px}
 .pays .fold summary{font-size:18px}
+.pend{display:inline-flex;align-items:center;gap:5px;background:#f2b63d;color:#0f141b;border-radius:999px;padding:1px 10px 1px 8px;font:600 13px/20px var(--body);letter-spacing:normal;text-transform:none;white-space:nowrap;vertical-align:middle}
 .due{color:var(--bad);background:var(--bads);border-radius:6px;padding:0 7px;font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cols.fit{gap:2px}
@@ -541,7 +542,7 @@ const raw={},stored={},problems={};
 let pay=null,payRaw={},payTitles=[],payWatched=new Set(),paySel="",payQuery="",data=null,mins=null,pop=null,popQuery="",popSampleQuery="",minQuery="",dynOpen={},dynCat={},trendQuery="",page=0,per=15,cameFrom="",sort={k:"no",dir:1},query="",filter="all",mcp=null,stops=[];
 
 function view(){const h=location.hash.slice(1);return h.startsWith("e-")?{v:"event",id:h.slice(2)}:h.startsWith("m-")?{v:"member",who:h.slice(2)}:{v:["trends","events","spent","payouts","min","pop","popsample"].includes(h)?h:"standings"}}
-const kpi=(k,n,d)=>`<div class="kpi"><div class="k">${esc(k)}</div><div class="n">${esc(n)}</div><div class="d">${esc(d)}</div></div>`;
+const kpi=(k,n,d)=>`<div class="kpi"><div class="k">${esc(k)}</div><div class="n">${n===PENDING?n:esc(n)}</div><div class="d">${esc(d)}</div></div>`;
 const link=n=>`<a href="#m-${esc(slug(n))}">${esc(n)}</a>`;
 const legend=(a,b)=>`<div class="legend"><span><i style="background:var(--s1)"></i>${esc(a)}</span><span><i style="background:var(--s2)"></i>${esc(b)}</span></div>`;
 const tipAttr=t=>`tabindex="0" data-tip="${esc(t)}" aria-label="${esc(t)}"`;
@@ -613,6 +614,8 @@ function spentView(){
 }
 const gil=n=>Math.round(n).toLocaleString("en-US")+" gil";
 const payWait=m=>m.pot<=0;
+/* A month with no pot yet: solid amber badge with a clock. Red stays reserved for "not yet paid". */
+const PENDING=`<span class="pend"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pending</span>`;
 /* Payout names are typed separately from the Members tab, so a shortened or longer spelling still counts when only one member fits. */
 function payMember(name){
   const M=data?data.members:[],k=name.toLowerCase();
@@ -630,7 +633,7 @@ function payNotice(){
   return `<div class="banner err"><b>${esc(pay?"Payouts could not be refreshed in full":t)}</b><p>${esc(x)}</p><button type="button" class="btn" data-pay="${needsAsk(e)?"allow":"retry"}">${needsAsk(e)?"Allow and load":"Try again"}</button></div>`;
 }
 const payLoading=()=>problems.pay?"":`<p class="note">Reading the payout sheet.</p>`;
-const paidCell=(mo,r)=>payWait(mo)?`<span class="note">Pending</span>`:!r.eligible?`<span class="note">—</span>`:r.paid?"✓ Paid":"Not paid";
+const paidCell=(mo,r)=>payWait(mo)?PENDING:!r.eligible?`<span class="note">—</span>`:r.paid?"✓ Paid":"Not paid";
 function payMemberPanel(m){
   if(!pay)return `<div class="panel"><h2>Payouts</h2>${payNotice()}${payLoading()}</div>`;
   const L=payRowsFor(m).filter(x=>x.r).reverse();
@@ -639,7 +642,7 @@ function payMemberPanel(m){
   const years=[...new Set(L.map(x=>Math.floor(x.mo.key/12)))];
   const body=years.map((y,i)=>{
     const R=L.filter(x=>Math.floor(x.mo.key/12)===y);
-    return fold(m,"p"+y,i===0,y,amount(sum(R,x=>x.r.gil),R.some(due)),R.map(x=>`<div class="line"><span>${LONG[x.mo.key%12]}</span>${payWait(x.mo)?`<span class="note">Pending</span>`:amount(x.r.gil,due(x))}</div>`).join(""));
+    return fold(m,"p"+y,i===0,y,amount(sum(R,x=>x.r.gil),R.some(due)),R.map(x=>`<div class="line"><span>${LONG[x.mo.key%12]}</span>${payWait(x.mo)?PENDING:amount(x.r.gil,due(x))}</div>`).join(""));
   }).join("");
   return `<div class="panel pays"><h2>Payouts</h2>${payNotice()}${L.length?`<div class="line total"><span>Total</span><span>${gil(sum(L,x=>x.r.gil))}</span></div>${body}${L.some(due)?`<p class="note">Red means not yet paid.</p>`:""}`:`<p class="note">No payout rows for this member.</p>`}</div>`;
 }
@@ -650,7 +653,7 @@ function paySelected(){
 }
 const shown=v=>String(v).trim()?esc(v):"—";
 function payStrip(mo){
-  const items=[["Min DKP %",shown(mo.minPct)],["Max DKP",shown(mo.maxDkp)],["Cutoff DKP",shown(mo.cutoff)],["Eligible DKP",shown(mo.eligibleDkp)],["Gil per DKP",payWait(mo)?"Pending":gil(mo.rate)]];
+  const items=[["Min DKP %",shown(mo.minPct)],["Max DKP",shown(mo.maxDkp)],["Cutoff DKP",shown(mo.cutoff)],["Eligible DKP",shown(mo.eligibleDkp)],["Gil per DKP",payWait(mo)?PENDING:gil(mo.rate)]];
   return `<div class="paystrip">${items.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>`;
 }
 function paySummary(){
@@ -658,7 +661,7 @@ function paySummary(){
   const given=done.reduce((n,m)=>n+m.given,0),pot=done.reduce((n,m)=>n+m.pot,0),diff=given-pot;
   const diffText=diff>0?`<span style="color:var(--bad)">${gil(diff)} over</span>`:diff<0?`${gil(-diff)} under`:gil(0);
   const card=(k,n,d)=>`<div class="kpi"><div class="k">${k}</div><div class="n">${n}</div><div class="d">${d}</div></div>`;
-  const lines=[["Monthly gil pot",m=>payWait(m)?"Pending":gil(m.pot),gil(pot)],["Min DKP % required",m=>shown(m.minPct)],["Max available DKP",m=>shown(m.maxDkp)],["Cutoff DKP required",m=>shown(m.cutoff)],["Total eligible DKP",m=>shown(m.eligibleDkp)],["Eligible members (sheet total)",m=>shown(m.sheetCount)],["Gil rate per DKP",m=>payWait(m)?"Pending":gil(m.rate)],["Total gil distributed",m=>payWait(m)?"Pending":gil(m.given),gil(given)]];
+  const lines=[["Monthly gil pot",m=>payWait(m)?PENDING:gil(m.pot),gil(pot)],["Min DKP % required",m=>shown(m.minPct)],["Max available DKP",m=>shown(m.maxDkp)],["Cutoff DKP required",m=>shown(m.cutoff)],["Total eligible DKP",m=>shown(m.eligibleDkp)],["Eligible members (sheet total)",m=>shown(m.sheetCount)],["Gil rate per DKP",m=>payWait(m)?PENDING:gil(m.rate)],["Total gil distributed",m=>payWait(m)?PENDING:gil(m.given),gil(given)]];
   return `<div class="kpis">${card("Total gil distributed",gil(given),`${done.length} month${done.length===1?"":"s"} with a pot`)}${card("Total gil pots",gil(pot),waiting.length?esc(waiting.map(m=>m.title).join(", "))+" not entered yet":"All months entered")}${card("Difference",diffText,"Distributed minus pots")}</div>
   <div class="panel"><h2>Monthly calculations</h2><div class="tbl"><table><thead><tr><th>Calculation</th>${pay.months.map(m=>`<th class="r">${esc(m.title)}</th>`).join("")}<th class="r">Total</th></tr></thead><tbody>${lines.map(([label,value,total])=>`<tr><td>${label}</td>${pay.months.map(m=>`<td class="r">${value(m)}</td>`).join("")}<td class="r">${total?`<b>${total}</b>`:""}</td></tr>`).join("")}</tbody></table></div></div>`;
 }
@@ -673,13 +676,13 @@ function payBody(){
       p.by[mo.title]=(p.by[mo.title]||0)+r.gil;p.total+=r.gil;
     }));
     const L=[...people.values()].filter(p=>hit(p.name)).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
-    return paySummary()+`<div class="panel"><h2>All months</h2><div class="tbl"><table class="payall"><thead><tr><th>Member</th><th class="r">Total</th>${pay.months.map(m=>`<th class="r">${esc(m.title)}</th>`).join("")}</tr></thead><tbody>${L.map(p=>`<tr><td>${payName(p.name)}</td><td class="r"><b>${gil(p.total)}</b></td>${pay.months.map(m=>`<td class="r">${payWait(m)?`<span class="note">Pending</span>`:p.by[m.title]===undefined?"—":gil(p.by[m.title])}</td>`).join("")}</tr>`).join("")||none(pay.months.length+2)}</tbody></table></div></div>`;
+    return paySummary()+`<div class="panel"><h2>All months</h2><div class="tbl"><table class="payall"><thead><tr><th>Member</th><th class="r">Total</th>${pay.months.map(m=>`<th class="r">${esc(m.title)}</th>`).join("")}</tr></thead><tbody>${L.map(p=>`<tr><td>${payName(p.name)}</td><td class="r"><b>${gil(p.total)}</b></td>${pay.months.map(m=>`<td class="r">${payWait(m)?PENDING:p.by[m.title]===undefined?"—":gil(p.by[m.title])}</td>`).join("")}</tr>`).join("")||none(pay.months.length+2)}</tbody></table></div></div>`;
   }
   const mo=pay.months.find(m=>m.title===sel),wait=payWait(mo);
   const L=mo.rows.filter(r=>hit(r.name)).sort((a,b)=>b.gil-a.gil||b.dkp-a.dkp||a.name.localeCompare(b.name));
-  return `<div class="kpis">${kpi("Monthly gil pot",wait?"Pending":gil(mo.pot),mo.title)}${kpi("Gil distributed",wait?"Pending":gil(mo.given),wait?"No pot entered yet":mo.title)}${kpi("Eligible members",mo.eligible,`of ${mo.rows.length} listed`)}</div>
+  return `<div class="kpis">${kpi("Monthly gil pot",wait?PENDING:gil(mo.pot),mo.title)}${kpi("Gil distributed",wait?PENDING:gil(mo.given),wait?"No pot entered yet":mo.title)}${kpi("Eligible members",mo.eligible,`of ${mo.rows.length} listed`)}</div>
   ${payStrip(mo)}
-  <div class="panel"><h2>${esc(mo.title)}</h2><div class="tbl"><table><thead><tr><th>Member</th><th class="r">DKP</th><th>Eligibility</th><th class="r">Share</th><th class="r">Gil payout</th><th>Paid</th></tr></thead><tbody>${L.map(r=>`<tr><td>${payName(r.name)}</td><td class="r">${f2(r.dkp)}</td><td>${r.eligible?"Eligible":"Ineligible"}</td><td class="r">${esc(r.share)}</td><td class="r">${wait?`<span class="note">Pending</span>`:gil(r.gil)}</td><td>${paidCell(mo,r)}</td></tr>`).join("")||none(6)}</tbody></table></div></div>`;
+  <div class="panel"><h2>${esc(mo.title)}</h2><div class="tbl"><table><thead><tr><th>Member</th><th class="r">DKP</th><th>Eligibility</th><th class="r">Share</th><th class="r">Gil payout</th><th>Paid</th></tr></thead><tbody>${L.map(r=>`<tr><td>${payName(r.name)}</td><td class="r">${f2(r.dkp)}</td><td>${r.eligible?"Eligible":"Ineligible"}</td><td class="r">${esc(r.share)}</td><td class="r">${wait?PENDING:gil(r.gil)}</td><td>${paidCell(mo,r)}</td></tr>`).join("")||none(6)}</tbody></table></div></div>`;
 }
 function payView(){
   const open=`<a href="https://docs.google.com/spreadsheets/d/${PAY_ID}/edit" target="_blank" rel="noopener">Open the payout sheet</a>`;
