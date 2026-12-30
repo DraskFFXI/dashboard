@@ -1025,7 +1025,8 @@ function popView(){
     const [t,x]=explain(e);
     notice=`<div class="banner err"><b>${esc(pop?"Refresh failed, showing the earlier copy":t)}</b><p>${esc(x)}</p><button type="button" class="btn" data-pop="${needsAsk(e)?"allow":"retry"}">${needsAsk(e)?"Allow and load":"Try again"}</button></div>`;
   }
-  const head=`<h1>Pop items</h1>${notice}`;
+  const open=`<a href="https://docs.google.com/spreadsheets/d/${ID}/edit#gid=2058224507" target="_blank" rel="noopener">Open the DKP spreadsheet</a>`;
+  const head=`<div class="row"><h1 style="margin-right:auto">Pop items</h1>${open}</div>${notice}`;
   if(!pop)return head+(e?"":`<p class="note">Reading the Limbus Chips tab from Google Sheets.</p>`);
   return `${head}<div class="row"><input id="pq" class="wide" type="search" placeholder="Search members, items or monsters" aria-label="Search members, items or monsters" value="${esc(popQuery)}"></div><div class="pop" id="pop">${popBody()}</div>`;
 }
@@ -1139,7 +1140,8 @@ function tempTable(t){
 function tempView(){
   const e=problems.temp;
   const notice=e?`<div class="banner err"><b>${temp?"Refresh failed, showing the earlier copy":"Could not load the Temp Version sheet"}</b><p>${esc(explainTemp(e))}</p>${actBtn("retry",needsAsk(e)?"Allow and load":"Try again")}</div>`:"";
-  const head=`<h1>Pop items</h1>${notice}`;
+  const open=`<a href="https://docs.google.com/spreadsheets/d/${TEMP_ID}/edit" target="_blank" rel="noopener">Open the Pop Items sheet</a>`;
+  const head=`<div class="row"><h1 style="margin-right:auto">Pop items</h1>${open}</div>${notice}`;
   if(!temp)return head+(e?"":`<p class="note">${mcp?"Reading the Empyrean Pop Items sheet.":"Live data is not available in this view."}</p>`);
   const why=tempIO.blocked();
   const lim=TEMP_TABLES.filter(t=>t.chips).map(t=>{const c=tableCols(t).filter(x=>x.central),need=c.length?c:tableCols(t);
