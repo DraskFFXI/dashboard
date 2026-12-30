@@ -191,6 +191,40 @@ h3{margin:0 0 4px;font:700 12px var(--head);letter-spacing:.08em;text-transform:
 .pager .btn{margin:0}
 .pager .btn[disabled]{opacity:.45;cursor:default}
 footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+/* Pop items subtabs, Temp Version tables and the Add / Update Items window */
+.subt{display:flex;gap:26px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.subt a{padding:2px 0 8px;border-bottom:2px solid transparent;font:600 14px var(--body);color:var(--muted);text-decoration:none}
+.subt a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+.temp .act{position:sticky;right:0;background:var(--surface);box-shadow:-1px 0 0 var(--line);white-space:nowrap;min-width:128px}
+.temp .xs tfoot td.act{background:var(--soft)}
+.temp .act .btn{margin:0 0 0 4px;padding:3px 10px;font-size:12px}
+.temp tr.ed td{background:var(--soft)}
+.temp tr.ed input[type=number]{width:54px;font:13px var(--body);padding:4px;text-align:center}
+.temp tr.ed input[type=checkbox]{width:18px;height:18px}
+.btn.big{margin:0;font-size:15px;padding:10px 18px}
+.ok2{color:var(--ok);font:13px var(--body)}
+.err2{color:#e5484d;font:13px var(--body);margin:6px 0}
+#dlg{width:min(720px,94vw);max-height:88vh;padding:0;border:1px solid var(--accent);border-radius:12px;background:var(--surface);color:inherit;font-family:var(--body)}
+#dlg::backdrop{background:rgba(0,0,0,.6)}
+#dlg form{display:flex;flex-direction:column;max-height:86vh}
+.dh,.df{padding:14px 18px}.dh{border-bottom:1px solid var(--line)}
+.df{border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.df .btn{margin:0}.df .err2{margin:0 auto 0 0}
+.dh h2{margin:0 0 10px;font-size:16px}
+.nmrow{font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#dlg input[type=text]{font:14px var(--body);padding:6px 8px;width:220px}
+.hint{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.db{overflow:auto;padding:6px 18px;flex:1;min-height:0}
+#dlg details{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:0 12px}
+#dlg summary{cursor:pointer;padding:10px 0;font-weight:700;color:var(--accent)}
+#dlg summary .cn{float:right;font-weight:400;font-size:12px;color:var(--muted)}
+#dlg .gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding-bottom:12px}
+#dlg fieldset{border:1px solid var(--line);border-radius:8px;padding:0;margin:0;overflow:hidden;min-width:0}
+#dlg legend{float:left;width:100%;box-sizing:border-box;background:var(--soft);border-bottom:2px solid #c9a94b;padding:8px 10px;color:var(--accent);font:700 13px var(--body);letter-spacing:.06em;text-transform:uppercase}
+#dlg .fg{clear:both;display:grid;gap:6px;padding:8px 10px}
+#dlg .fg label{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:8px;min-height:30px;margin:0;padding:0;font-size:13px;cursor:pointer}
+#dlg .fg input[type=number]{width:60px;height:30px;min-height:0;margin:0;font:13px var(--body);padding:4px;text-align:center}
+#dlg .fg input[type=checkbox]{width:18px;height:18px;min-height:0;margin:0}
 </style>
 
 <div class="bar-top"><div class="in">
@@ -208,11 +242,10 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
     <a href="#payouts" data-v="payouts">Payouts</a>
     <a href="#min" data-v="min">Min points</a>
     <a href="#pop" data-v="pop">Pop items</a>
-    <a href="#popsample" data-v="popsample">Pop Items (Sample)</a>
   </nav>
   <div id="banner" class="banner" role="status"><b>Loading the tracker</b><p>Reading the Google Sheet.</p></div>
   <main id="view" class="col"></main>
-  <footer>Live from the Empyrean DKP Tracker. Current and last month totals are added up from the DKP History tab by calendar month. Available DKP is the sheet's Total DKP column. Min points are read from the Min Point Values document. Pop items are read from the Limbus Chips tab. Payouts are read from the Monthly DKP Payout sheet. Pop Items (Sample) shows made-up data.</footer>
+  <footer>Live from the Empyrean DKP Tracker. Current and last month totals are added up from the DKP History tab by calendar month. Available DKP is the sheet's Total DKP column. Min points are read from the Min Point Values document. Pop items: the DKP Version is read from the Limbus Chips tab; the Temp Version is read from and saved to the Empyrean Pop Items sheet. Payouts are read from the Monthly DKP Payout sheet. The Sample subtab shows made-up data.</footer>
 </div>
 <div class="tip" id="tip" hidden></div>
 
@@ -542,7 +575,7 @@ const sum=(a,f)=>r2(a.reduce((s,x)=>s+f(x),0));
 const raw={},stored={},problems={};
 let pay=null,payRaw={},payTitles=[],payWatched=new Set(),paySel="",payQuery="",data=null,mins=null,pop=null,popQuery="",popSampleQuery="",minQuery="",dynOpen={},dynCat={},trendQuery="",page=0,per=15,cameFrom="",sort={k:"no",dir:1},query="",filter="all",mcp=null,stops=[];
 
-function view(){const h=location.hash.slice(1);return h.startsWith("e-")?{v:"event",id:h.slice(2)}:h.startsWith("m-")?{v:"member",who:h.slice(2)}:{v:["trends","events","spent","payouts","min","pop","popsample"].includes(h)?h:"standings"}}
+function view(){const h=location.hash.slice(1);return /^pop(-dkp|-sample|sample)?$/.test(h)?{v:"pop",sub:h==="pop"?"temp":h==="pop-dkp"?"dkp":"sample"}:h.startsWith("e-")?{v:"event",id:h.slice(2)}:h.startsWith("m-")?{v:"member",who:h.slice(2)}:{v:["trends","events","spent","payouts","min"].includes(h)?h:"standings"}}
 const kpi=(k,n,d)=>`<div class="kpi"><div class="k">${esc(k)}</div><div class="n">${n===PENDING?n:esc(n)}</div><div class="d">${esc(d)}</div></div>`;
 const link=n=>`<a href="#m-${esc(slug(n))}">${esc(n)}</a>`;
 const legend=(a,b)=>`<div class="legend"><span><i style="background:var(--s1)"></i>${esc(a)}</span><span><i style="background:var(--s2)"></i>${esc(b)}</span></div>`;
@@ -983,7 +1016,7 @@ const SAMPLE_GRIDS={
     ["Corvin",{"Cloud Evoker":1,"Monarch's Orb":1}]]}
 };
 function sampleView(){
-  return `<h1>Pop Items (Sample)</h1><div class="banner"><b>Sample data</b><p>Every name and number on this tab is made up. It shows how Pop items looks once Sea, Sky and Misc fights are linked to data. The real tab is Pop items.</p></div><div class="row"><input id="pqs" class="wide" type="search" placeholder="Search members, items or monsters" aria-label="Search members, items or monsters" value="${esc(popSampleQuery)}"></div><div class="pop" id="pops">${popBody(SAMPLE_POP,SAMPLE_GRIDS,popSampleQuery)}</div>`;
+  return `<h1>Pop Items (Sample)</h1><div class="banner"><b>Sample data</b><p>Every name and number on this tab is made up. It shows how the DKP Version looks once Sea, Sky and Misc fights are linked to data. The DKP Version subtab shows the real data.</p></div><div class="row"><input id="pqs" class="wide" type="search" placeholder="Search members, items or monsters" aria-label="Search members, items or monsters" value="${esc(popSampleQuery)}"></div><div class="pop" id="pops">${popBody(SAMPLE_POP,SAMPLE_GRIDS,popSampleQuery)}</div>`;
 }
 function popView(){
   const e=problems.pop;
@@ -996,12 +1029,205 @@ function popView(){
   if(!pop)return head+(e?"":`<p class="note">Reading the Limbus Chips tab from Google Sheets.</p>`);
   return `${head}<div class="row"><input id="pq" class="wide" type="search" placeholder="Search members, items or monsters" aria-label="Search members, items or monsters" value="${esc(popQuery)}"></div><div class="pop" id="pop">${popBody()}</div>`;
 }
+/* ---- Pop items, Temp Version: rows people enter here, kept in their own Google Sheet (one tab per section, one row per member). ---- */
+const TEMP_ID="1dhy8-Jq_NCBC8VA1NL7HnVzwxAwqxGvL0NSed-ehEgg";
+const TEMP_TABS={Limbus:0,Sea:1295208759,Sky:2001320397,Misc:1905822411};
+const TEMP_LABEL={Limbus:"Limbus",Sea:"Sea",Sky:"Sky",Misc:"Misc fights"};
+/* One entry per table on screen, with the same columns as the DKP Version. Limbus is the only yes/no section. */
+const TEMP_TABLES=[...SAMPLE_POP.sections.map(sec=>({key:"L-"+slug(sec.title),tab:"Limbus",title:sec.title,check:true,chips:true,
+  groups:sec.runs.map(r=>({name:r.name,cols:r.idx.map(i=>{const c=SAMPLE_POP.cols[i];return {id:c.chip,central:c.central,head:`<span class="loc">${esc(c.loc)}${c.tp?` <span class="tp">${esc(c.tp)}</span>`:""}</span>${c.use?`<span class="sub">Use ${esc(c.use)}</span>`:""}<b>${esc(c.chip)}</b>`}})})),grouped:sec.runs.length>1})),
+ ...[["Sea",SEA],["Sky",SKY],["Misc",MISC]].map(([tab,G])=>({key:tab,tab,title:TEMP_LABEL[tab],grid:true,grouped:true,
+  groups:G.map(g=>({name:g[0],cols:g[1].map(c=>({id:c[0],need:c[2],head:`<span class="loc">${esc([c[1],c[3]].filter(Boolean).join(" \u00b7 "))}</span><b>${esc(c[0])}</b>`}))}))}))];
+const tableCols=t=>t.groups.flatMap(g=>g.cols);
+const colName=n=>{let s="";while(n>0){n--;s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26)}return s};
+const cellNum=v=>v===true||/^(true|yes|\u2713)$/i.test(String(v).trim())?1:Math.max(0,Math.round(num(v)));
+const cleanName=s=>String(s||"").replace(/\s+/g," ").trim();
+const nameProblem=n=>!n?"Enter a member name.":n.length>30?"Use 30 characters or fewer for the name.":/^[=+\-@']/.test(n)?"A name cannot start with = + - @ or an apostrophe.":"";
+/* Sheet rows -> {member:{item:number}}. Row 1 holds group names, row 2 the column names. */
+function parseTemp(values){
+  const head=(values&&values[1])||[];
+  if(norm(head[0])!=="member")throw new Error("Row 2 of each tab must start with Member.");
+  const out=new Map();
+  values.slice(2).forEach(r=>{
+    const n=cleanName(r&&r[0]);if(!n||[...out.keys()].some(k=>k.toLowerCase()===n.toLowerCase()))return;
+    const row={};head.forEach((h,i)=>{if(i&&h){const v=cellNum(r[i]??"");if(v)row[h]=v}});
+    out.set(n,row);
+  });
+  return Object.fromEntries(out);
+}
+/* The one row to rewrite so that member "name" gets the values in patch. A row left with nothing is emptied. */
+function planTempWrite(tab,values,name,patch){
+  const head=(values&&values[1])||[];
+  if(norm(head[0])!=="member")throw {code:"tool_error",message:"Row 2 of the "+tab+" tab must start with Member."};
+  const blank=r=>!r||r.every(c=>String(c??"").trim()==="");
+  let at=values.findIndex((r,i)=>i>1&&cleanName(r&&r[0]).toLowerCase()===name.toLowerCase());
+  const found=at>1;
+  if(!found){at=values.findIndex((r,i)=>i>1&&blank(r));if(at<0)at=Math.max(2,values.length)}
+  const cells=head.map((h,i)=>{if(!i||!found)return "";const v=values[at][i];return String(v??"").trim()===""?"":tab==="Limbus"?(cellNum(v)?true:""):(cellNum(v)||"")});
+  for(const item in patch){
+    const i=head.findIndex(h=>norm(h)===norm(item));
+    if(i<1)throw {code:"tool_error",message:"The "+tab+" tab has no column named "+item+"."};
+    cells[i]=patch[item]?(tab==="Limbus"?true:patch[item]):"";
+  }
+  const any=cells.some((c,i)=>i&&c!=="");
+  if(!found&&!any)return null;
+  cells[0]=any?(found?cleanName(values[at][0]):name):"";
+  return {range:`'${tab}'!A${at+1}:${colName(head.length)}${at+1}`,values:[cells]};
+}
+const tempPayload=r=>{let p=r.payload;if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){}}return p};
+/* How rows are read and saved. In claude.ai this is the viewer's Google Sheets connector. */
+const tempIO={
+  async readTab(tab){
+    const p=tempPayload(await mcp.callTool(SERVER,TOOL,{spreadsheetId:TEMP_ID,range:`'${tab}'!A1:Z1000`}));
+    if(!p||!Array.isArray(p.values))throw {code:"tool_error",message:"The "+tab+" tab returned no rows."};
+    return p.values;
+  },
+  async read(){
+    try{await mcp.invalidate(SERVER,TOOL)}catch(e){}
+    const out={};for(const tab in TEMP_TABS)out[tab]=await tempIO.readTab(tab);return out;
+  },
+  async save(tab,name,patch){
+    try{await mcp.invalidate(SERVER,TOOL)}catch(e){}
+    const w=planTempWrite(tab,await tempIO.readTab(tab),name,patch);
+    if(w)await mcp.callTool(SERVER,"update_values",{spreadsheetId:TEMP_ID,range:w.range,values:w.values});
+  },
+  blocked(){return ""}
+};
+let temp=null,tempEd=null,tempDel=null,tempMsg="",tempDone="",tempBusy=false,tempReads=0;
+function explainTemp(e){
+  const c=e&&e.code;
+  if(c==="tool_error"||c==="private")return String(e.message||"Google Sheets refused the request.").slice(0,200);
+  if(c==="unreachable")return "Google did not answer. Check the connection and try again.";
+  return explain(e)[0]+". "+explain(e)[1];
+}
+async function loadTemp(){
+  const n=++tempReads;
+  try{
+    const got=await tempIO.read();if(n!==tempReads)return;
+    const d={};for(const tab in TEMP_TABS)d[tab]=parseTemp(got[tab]);
+    temp=d;delete problems.temp;
+  }catch(e){if(n!==tempReads)return;problems.temp=e&&e.code?e:{code:"tool_error",message:String(e&&e.message||e)};if(DENIED.includes(problems.temp.code))temp=null}
+  if(view().v==="pop"&&view().sub==="temp")redraw();
+}
+const tempNames=t=>Object.keys(temp[t.tab]).filter(n=>tableCols(t).some(c=>temp[t.tab][n][c.id])).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:"base"}));
+const tempCount=(t,id)=>Object.values(temp[t.tab]).reduce((a,r)=>a+(r[id]||0),0);
+const tempBadge=(k,size)=>`<span class="sets ${k?"on":"off"}">${burst(size)}<b>${k}</b> pop set${k===1?"":"s"} ready</span>`;
+const tempSep=(i,k)=>i&&!k?"sep":"";
+const tempShow=(t,v)=>t.check?(v?'<span class="have" role="img" aria-label="Has item">\u2713</span>':'<span class="no" role="img" aria-label="Not held">\u00b7</span>'):(v||'<span class="no">0</span>');
+const actBtn=(a,label,t,n,who)=>`<button type="button" class="btn" data-a="${a}"${t?` data-t="${t.key}"`:""}${n!==undefined?` data-n="${esc(n)}"`:""}${who?` aria-label="${esc(label+" "+who)}"`:""}${tempBusy?" disabled":""}>${label}</button>`;
+function tempTable(t){
+  const all=tableCols(t),mine=(tempEd&&tempEd.key===t.key)||(tempDel&&tempDel.key===t.key);
+  const gh=t.grouped?`<tr class="gh"><th></th>${t.groups.map((g,i)=>`<th colspan="${g.cols.length}" class="${i?"sep ":""}${g.cols.length===1?"w1":""}">${esc(g.name)}</th>`).join("")}${t.chips?"<th></th>":""}<th class="act"></th></tr>`:"";
+  const sets=g=>{const q=g.cols.filter(c=>c.need);return q.length?tempBadge(Math.min(...q.map(c=>Math.floor(tempCount(t,c.id)/c.need))),16):""};
+  const br=t.grid&&t.groups.some(g=>sets(g))?`<tr class="br"><th></th>${t.groups.map((g,i)=>`<th colspan="${g.cols.length}"${i?' class="sep"':""}>${sets(g)}</th>`).join("")}<th class="act"></th></tr>`:"";
+  const hd=t.groups.map((g,i)=>g.cols.map((c,k)=>`<th class="${tempSep(i,k)}${g.cols.length===1&&t.grid?" w1":""}">${c.head}</th>`).join("")).join("");
+  const names=tempNames(t);
+  if(tempEd&&tempEd.key===t.key&&!names.includes(tempEd.name))names.push(tempEd.name);
+  const body=names.map(m=>{
+    const r=temp[t.tab][m]||{},editing=tempEd&&tempEd.key===t.key&&tempEd.name===m,asking=tempDel&&tempDel.key===t.key&&tempDel.name===m;
+    const cells=t.groups.map((g,i)=>g.cols.map((c,k)=>{
+      if(!editing)return `<td class="${tempSep(i,k)}">${tempShow(t,r[c.id])}</td>`;
+      const v=c.id in tempEd.vals?tempEd.vals[c.id]:(r[c.id]||0);
+      return `<td class="${tempSep(i,k)}"><input data-i="${esc(c.id)}" aria-label="${esc(c.id+" for "+m)}" ${t.check?`type="checkbox"${v?" checked":""}`:`type="number" min="0" step="1" value="${v}"`}></td>`;
+    }).join("")).join("");
+    const acts=editing?actBtn("save",tempBusy?"Saving":"Save",t)+actBtn("cancel","Cancel"):asking?actBtn("yes",tempBusy?"Deleting":"Confirm delete",t,m,m)+actBtn("cancel","Keep"):actBtn("edit","Edit",t,m,m)+actBtn("del","Delete",t,m,m);
+    return `<tr${editing?' class="ed"':""}><td>${esc(m)}</td>${cells}${t.chips?`<td class="cnt">${all.filter(c=>r[c.id]).length}</td>`:""}<td class="act">${acts}</td></tr>`;
+  }).join("")||`<tr><td colspan="${all.length+(t.chips?3:2)}" class="note"><span>No entries yet. Use Add / Update Items.</span></td></tr>`;
+  const tot=t.groups.map((g,i)=>g.cols.map((c,k)=>`<td class="${tempSep(i,k)}">${tempCount(t,c.id)}</td>`).join("")).join("");
+  return `${mine&&tempMsg?`<p class="err2" role="alert">${esc(tempMsg)}</p>`:""}<div class="xs"><table${t.grid?' class="grid"':""}><thead>${gh}${br}<tr><th>Member</th>${hd}${t.chips?"<th><b>Chips</b></th>":""}<th class="act"><b>Actions</b></th></tr></thead><tbody>${body}</tbody><tfoot><tr><td>Totals</td>${tot}${t.chips?`<td>${all.reduce((a,c)=>a+tempCount(t,c.id),0)}</td>`:""}<td class="act"></td></tr></tfoot></table></div>`;
+}
+function tempView(){
+  const e=problems.temp;
+  const notice=e?`<div class="banner err"><b>${temp?"Refresh failed, showing the earlier copy":"Could not load the Temp Version sheet"}</b><p>${esc(explainTemp(e))}</p>${actBtn("retry",needsAsk(e)?"Allow and load":"Try again")}</div>`:"";
+  const head=`<h1>Pop items</h1>${notice}`;
+  if(!temp)return head+(e?"":`<p class="note">${mcp?"Reading the Empyrean Pop Items sheet.":"Live data is not available in this view."}</p>`);
+  const why=tempIO.blocked();
+  const lim=TEMP_TABLES.filter(t=>t.chips).map(t=>{const c=tableCols(t).filter(x=>x.central),need=c.length?c:tableCols(t);
+    return `<section><div class="th"><h3>Limbus \u00b7 ${esc(t.title)}</h3>${tempBadge(Math.min(...need.map(x=>tempCount(t,x.id))),18)}</div>${tempTable(t)}</section>`}).join("");
+  const grids=TEMP_TABLES.filter(t=>t.grid).map(t=>`<div class="panel"><h2>${esc(t.title)}</h2><p class="note">Each number is how many of that item a member holds.</p>${tempTable(t)}</div>`).join("");
+  return `${head}<div class="row"><button type="button" class="btn big" data-a="open">+ Add / Update Items</button><span class="ok2" role="status">${esc(tempDone)}</span></div>${why?`<p class="note">${esc(why)}</p>`:""}<div class="pop temp"><div class="panel"><h2>Limbus</h2><p class="note">A check means the member has that chip.</p>${lim}</div>${grids}</div>`;
+}
+const POP_SUBS=[["temp","Temp Version","#pop"],["dkp","DKP Version","#pop-dkp"],["sample","Sample","#pop-sample"]];
+function popPage(sub){
+  return `<nav class="subt" aria-label="Pop items versions">${POP_SUBS.map(([k,l,h])=>`<a href="${h}"${k===sub?' aria-current="page"':""}>${l}</a>`).join("")}</nav>${sub==="dkp"?popView():sub==="sample"?sampleView():tempView()}`;
+}
+/* The Add / Update Items window: one member, all four sections. */
+let tempDlg=null;
+const findMember=(tab,n)=>Object.keys(temp[tab]).find(m=>m.toLowerCase()===n.toLowerCase());
+function openTempForm(){
+  if(!tempDlg){tempDlg=document.createElement("dialog");tempDlg.id="dlg";tempDlg.setAttribute("aria-labelledby","dlgh");document.body.appendChild(tempDlg);tempDlg.addEventListener("cancel",e=>{if(tempBusy)e.preventDefault()})}
+  const dlg=tempDlg;
+  const known=[...new Set([...(data?data.members.map(m=>m.name):[]),...Object.values(temp).flatMap(Object.keys)])].sort((a,b)=>a.localeCompare(b));
+  dlg.innerHTML=`<form novalidate><div class="dh"><h2 id="dlgh">Add / Update Items</h2><label class="nmrow">Member name <input type="text" id="who2" list="mem2" autocomplete="off" maxlength="30"></label><datalist id="mem2">${known.map(m=>`<option value="${esc(m)}">`).join("")}</datalist><p class="hint" id="hint" aria-live="polite">Pick or type a name. Saved items are filled in for you.</p></div><div class="db">${Object.keys(TEMP_TABS).map(tab=>`<details data-sec="${tab}"><summary><span>${TEMP_LABEL[tab]}</span><span class="cn"></span></summary><div class="gs">${TEMP_TABLES.filter(t=>t.tab===tab).map(t=>t.groups.map(g=>`<fieldset><legend>${esc(t.chips?t.title+(t.groups.length>1?" \u00b7 "+g.name:""):g.name)}</legend><div class="fg">${g.cols.map(c=>`<label><span>${esc(c.id)}</span><input data-tab="${tab}" data-i="${esc(c.id)}" ${t.check?'type="checkbox"':'type="number" min="0" step="1" value="0"'}></label>`).join("")}</div></fieldset>`).join("")).join("")}</div></details>`).join("")}</div><div class="df"><span class="err2" id="ferr" role="alert"></span><button type="button" class="btn" id="fc">Cancel</button><button type="submit" class="btn" id="fs">Save</button></div></form>`;
+  const q=s=>dlg.querySelector(s),who=q("#who2"),inputs=[...dlg.querySelectorAll("[data-i]")];
+  const val=x=>x.type==="checkbox"?(x.checked?1:0):Math.max(0,Math.round(+x.value||0));
+  let loaded="";
+  const counts=()=>dlg.querySelectorAll("details").forEach(d=>{const n=[...d.querySelectorAll("[data-i]")].filter(val).length;d.querySelector(".cn").textContent=n?n+" filled in":"none"});
+  const show=(x,v)=>{if(x.type==="checkbox")x.checked=!!v;else x.value=v;x.dataset.was=v?v:0};
+  inputs.forEach(x=>x.dataset.was=0);
+  who.oninput=()=>{
+    q("#ferr").textContent="";
+    const n=cleanName(who.value),has=n&&Object.keys(TEMP_TABS).some(tab=>findMember(tab,n)),key=has?n.toLowerCase():"";
+    if(key!==loaded){inputs.forEach(x=>{const k=key&&findMember(x.dataset.tab,n);show(x,k?temp[x.dataset.tab][k][x.dataset.i]||0:0)});loaded=key}
+    q("#hint").textContent=!n?"Pick or type a name. Saved items are filled in for you.":key?"Updating saved items for this member.":"New member.";
+    counts();
+  };
+  dlg.oninput=e=>{if(e.target!==who){q("#ferr").textContent="";counts()}};
+  q("#fc").onclick=()=>dlg.close();
+  q("form").onsubmit=async e=>{
+    e.preventDefault();if(tempBusy)return;
+    const n=cleanName(who.value),err=q("#ferr");
+    const bad=nameProblem(n)||tempIO.blocked();
+    if(bad){err.textContent=bad;return}
+    const changed=inputs.filter(x=>val(x)!==+x.dataset.was);
+    if(!changed.length){err.textContent=loaded?"Nothing has changed.":"Fill in at least one item.";return}
+    tempBusy=true;q("#fs").disabled=q("#fc").disabled=true;q("#fs").textContent="Saving";err.textContent="";
+    const saved=[];
+    try{
+      for(const tab in TEMP_TABS){
+        const list=changed.filter(x=>x.dataset.tab===tab);if(!list.length)continue;
+        await tempIO.save(tab,n,Object.fromEntries(list.map(x=>[x.dataset.i,val(x)])));
+        list.forEach(x=>x.dataset.was=val(x));saved.push(TEMP_LABEL[tab]);
+      }
+      tempDone=`Saved ${n}: ${saved.join(", ")}.`;tempBusy=false;dlg.close();redraw();
+    }catch(x){
+      tempBusy=false;q("#fs").disabled=q("#fc").disabled=false;q("#fs").textContent="Save";
+      err.textContent=(saved.length?"Saved "+saved.join(", ")+" only. ":"Not saved. ")+explainTemp(x);
+    }
+    await loadTemp();
+  };
+  counts();dlg.showModal();who.focus();
+}
+async function tempSave(t,name,patch,done){
+  tempBusy=true;tempMsg="";redraw();
+  try{
+    if(Object.keys(patch).length)await tempIO.save(t.tab,name,patch);
+    tempBusy=false;tempEd=tempDel=null;tempDone=done;
+    await loadTemp();redraw();
+  }catch(e){tempBusy=false;tempMsg="Not saved. "+explainTemp(e);redraw()}
+}
+function tempClick(b){
+  const a=b.dataset.a,t=TEMP_TABLES.find(x=>x.key===b.dataset.t),n=b.dataset.n;
+  if(a==="retry"){loadTemp();return}
+  if(tempBusy)return;
+  tempMsg="";tempDone="";
+  if(a==="open"){tempEd=tempDel=null;redraw();openTempForm();return}
+  if(a==="edit"){tempEd={key:t.key,name:n,vals:{}};tempDel=null}
+  else if(a==="del"){tempDel={key:t.key,name:n};tempEd=null}
+  else if(a==="cancel")tempEd=tempDel=null;
+  else if(a==="yes"){const r=temp[t.tab][n]||{};tempSave(t,n,Object.fromEntries(tableCols(t).filter(c=>r[c.id]).map(c=>[c.id,0])),"Deleted "+n+" from "+t.title+".");return}
+  else if(a==="save"){
+    const r=temp[t.tab][tempEd.name]||{},patch=Object.fromEntries(Object.entries(tempEd.vals).filter(([k,v])=>v!==(r[k]||0)));
+    tempSave(t,tempEd.name,patch,"Saved "+tempEd.name+".");return;
+  }
+  redraw();
+}
 function render(){
   const s=view();
   document.querySelectorAll("#tabs a").forEach(a=>a.toggleAttribute("aria-current",false));
   const tab=document.querySelector(`#tabs a[data-v="${s.v==="member"?"standings":s.v==="event"?"events":s.v}"]`);if(tab)tab.setAttribute("aria-current","page");
   $("tip").hidden=true;
-  $("view").innerHTML=s.v==="popsample"?sampleView():s.v==="pop"?popView():s.v==="payouts"?payView():s.v==="min"?minView():!data?"":s.v==="event"?eventView(s.id):s.v==="member"?member(s.who):s.v==="trends"?trends():s.v==="events"?eventsView():s.v==="spent"?spentView():standings();
+  $("view").innerHTML=s.v==="pop"?popPage(s.sub):s.v==="payouts"?payView():s.v==="min"?minView():!data?"":s.v==="event"?eventView(s.id):s.v==="member"?member(s.who):s.v==="trends"?trends():s.v==="events"?eventsView():s.v==="spent"?spentView():standings();
 }
 
 function banner(title,text,isErr,action){
@@ -1021,8 +1247,9 @@ const explainDoc=e=>whyFailed(e,"the Min Point Values document");
 const explain=e=>whyFailed(e,"the tracker");
 function redraw(){
   const f=document.activeElement&&document.activeElement.id;
-  const y=[...document.querySelectorAll(".tbl")].map(x=>x.scrollTop);
+  const y=[...document.querySelectorAll(".tbl")].map(x=>x.scrollTop),xs=[...document.querySelectorAll(".xs")].map(x=>x.scrollLeft);
   render();
+  document.querySelectorAll(".xs").forEach((x,i)=>x.scrollLeft=xs[i]||0);
   document.querySelectorAll(".tbl").forEach((x,i)=>x.scrollTop=y[i]||0);
   if((f==="payq"||f==="q"||f==="mq"||f==="tq"||f==="pq"||f==="pqs")&&$(f)){const x=$(f);x.focus();x.setSelectionRange(x.value.length,x.value.length)}
 }
@@ -1086,6 +1313,7 @@ async function askOnce(){
 async function load(){
   if(!mcp)return;
   stops.forEach(s=>s());stops=[];payWatched=new Set();
+  loadTemp();
   try{await mcp.invalidate(SERVER,TOOL)}catch(e){}
   try{await mcp.invalidate(SERVER,META_TOOL)}catch(e){}
   try{await mcp.invalidate(DOCS,DOC_TOOL)}catch(e){}
@@ -1233,6 +1461,34 @@ const googleLoader={
     return ()=>{stopped=true;clearTimeout(timer)};
   }
 };
+/* Temp Version: rows are read from the Empyrean Pop Items sheet. Saving needs the web address of the Apps Script
+   from pop-items-relay.gs, because Google does not let a plain web page write to a sheet. */
+const WRITE_URL="https://script.google.com/macros/s/AKfycbyIbmrBpDZqRXkwjXrLzdd7_Z_gJ74PJul-aw-ywCgKe6GrxAYUKhj37hDXcMU2dxk1/exec";
+function writeCall(params){
+  return new Promise((resolve,reject)=>{
+    const name="__pop"+Date.now().toString(36)+Math.floor(Math.random()*1e6);
+    const s=document.createElement("script");
+    let timer=null;
+    const done=()=>{clearTimeout(timer);delete window[name];s.remove()};
+    timer=setTimeout(()=>{done();reject({code:"unreachable"})},30000);
+    window[name]=d=>{done();if(d&&d.ok)resolve(d);else reject({code:"tool_error",message:(d&&d.error)||"The save script returned an error."})};
+    s.onerror=()=>{done();reject({code:"tool_error",message:"The save script did not answer. Check that it is deployed with access set to Anyone."})};
+    s.src=WRITE_URL+"?"+new URLSearchParams({...params,callback:name,t:Date.now()});
+    document.head.appendChild(s);
+  });
+}
+tempIO.read=async()=>{
+  if(WRITE_URL)return (await writeCall({action:"read"})).tabs;
+  const out={};
+  for(const tab in TEMP_TABS){
+    const text=await grab("https://docs.google.com/spreadsheets/d/"+TEMP_ID+"/export?format=csv&gid="+TEMP_TABS[tab]);
+    if(/^\s*<(!doctype|html)/i.test(text))throw {code:"private",message:"Google returned a web page instead of the Pop Items sheet."};
+    out[tab]=parseCsv(text);
+  }
+  return out;
+};
+tempIO.save=async(tab,name,patch)=>{await writeCall({action:"save",tab,name,patch:JSON.stringify(patch)})};
+tempIO.blocked=()=>WRITE_URL?"":"Saving is not switched on for this page yet. You can view entries, but not change them.";
 
 $("view").addEventListener("click",e=>{
   const c=e.target.closest("button[data-cat]");
@@ -1266,6 +1522,9 @@ $("view").addEventListener("click",e=>{
   const row=e.target.closest("tr[data-m]");
   if(row&&!e.target.closest("a"))location.hash="m-"+row.dataset.m;
 });
+$("view").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(b)tempClick(b)});
+$("view").addEventListener("input",e=>{const x=e.target;if(tempEd&&x.dataset&&x.dataset.i)tempEd.vals[x.dataset.i]=x.type==="checkbox"?(x.checked?1:0):Math.max(0,Math.round(+x.value||0))});
+setInterval(()=>{if(mcp&&!tempBusy)loadTemp()},300000);
 $("view").addEventListener("input",e=>{if(e.target.id==="mq"){minQuery=e.target.value;$("cards").innerHTML=minCards()}});
 $("view").addEventListener("input",e=>{
   if(e.target.id==="q"){query=e.target.value;$("rows").innerHTML=standingsRows();$("skpis").innerHTML=standingsKpis()}
@@ -1288,7 +1547,7 @@ function showTip(el,x,y){
 document.addEventListener("pointermove",e=>{const el=e.target.closest&&e.target.closest("[data-tip]");if(el)showTip(el,e.clientX,e.clientY);else $("tip").hidden=true});
 document.addEventListener("focusin",e=>{if(e.target.dataset&&e.target.dataset.tip){const r=e.target.getBoundingClientRect();showTip(e.target,r.left,r.top)}});
 document.addEventListener("focusout",()=>{$("tip").hidden=true});
-addEventListener("hashchange",e=>{const old=e.oldURL.split("#")[1]||"";cameFrom=old==="trends"||old.startsWith("m-")?old:"";render();scrollTo(0,0)});
+addEventListener("hashchange",e=>{tempEd=tempDel=null;tempMsg=tempDone="";const old=e.oldURL.split("#")[1]||"";cameFrom=old==="trends"||old.startsWith("m-")?old:"";render();scrollTo(0,0)});
 $("refresh").onclick=load;
 const THEMES=["auto","light","dark"];
 function theme(t){
